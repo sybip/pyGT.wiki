@@ -27,5 +27,5 @@ An extra 8-bit address field with no role in the mesh routing layer, which is fo
 In the goTenna app, the tag is used by the group chat feature to identify the participant number. 
 
 ## Hash
-A 16-bit hash calculated from the first 9 bytes of the address (Class + AppID + GID) using the (undocumented) GTH16 algorithm. 
+A 16-bit hash calculated from the first 9 bytes of the address (Class + AppID + GID) using the (undocumented) [GTH16 algorithm](https://github.com/sybip/pyGT/wiki/GTH16-hash-algorithm). 
 A mostly internal-use field, not used anywhere on the user-side of the GTM system. 
