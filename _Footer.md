@@ -1,1 +1,1 @@
-licensed under [cc by-sa 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+[cc by-sa 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
