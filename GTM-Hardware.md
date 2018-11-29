@@ -6,6 +6,7 @@
 The [FCC application](https://fccid.io/2ABVK80085/) has [external](https://fccid.io/2ABVK80085/External-Photos/External-photos-3233944) and [internal](https://fccid.io/2ABVK80085/Internal-Photos/Internal-photos-3233945) photos. 
 
 # Operating frequencies
+(source: version 1.1.8 [serial console](https://github.com/sybip/pyGT/wiki/Serial-Console) commands `set_region` and `dumpfreqs`)
 
 | region | min. freq | max. freq | chans | chan frequency | ctl chans | data chans |
 | --- | --- | --- | --- | --- | --- | --- |
