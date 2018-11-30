@@ -18,6 +18,6 @@ Not all types of messages follow the steps above exactly. For example, â€œshoutâ
 
 ## Message format
 
-The message data is encoded using a nested TLV (type-length-value) scheme. The type and length fields are 1-byte each and the value is between 0-255 bytes. 
+The message data is encoded using a nested TLV (type-length-value) scheme. The type and length fields are 1 byte each and the value is between 0-255 bytes. 
 
 Example: `060a003fff555555555555aa0403ff0000` represents an element of type 6, length 10 bytes whose value is the binary string 003fff555555555555aa, followed by a second element of type 4, length 3, value ff0000, or `06/0a/003fff555555555555aa 04/03/ff0000`.
