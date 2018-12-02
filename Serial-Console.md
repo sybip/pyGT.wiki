@@ -1,4 +1,4 @@
-This is the USB CLI help page from a GoTenna Mesh device running firmware 1.1.8
+The listing below is based on the USB serial console help page from a GoTenna Mesh device running firmware 1.1.8
 
 | command | description |
 | --- | --- |
