@@ -1,4 +1,4 @@
-goTenna Mesh (GTM) is a miniature UHF radio transceiver with ad-hoc mesh networking capabilities, providing a peer-to-peer text messaging service similar to two-way paging, but without any central infrastructure. The GTM device itself is headless and designed to be operated from a mobile phone, tablet or computer connected via Bluetooth LE. No Internet or cellular connection are otherwise required.
+goTenna Mesh (GTM) is a miniature UHF radio transceiver with [ad-hoc mesh networking](https://github.com/sybip/pyGT/wiki/Mesh-protocol) capabilities, providing a peer-to-peer text messaging service similar to two-way paging, but without any central infrastructure. The GTM device itself is headless and designed to be operated from a mobile phone, tablet or computer connected via Bluetooth LE. No Internet or cellular connection are otherwise required.
 
 The manufacturer provides a simple free app for iOS and Android that showcases the system capabilities and an SDK for developers. Some third-party applications based on the SDK are already available, and more are in development. 
 
