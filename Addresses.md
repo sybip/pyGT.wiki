@@ -16,7 +16,7 @@ In reality, the shout and emergency messages don’t use a destination address, 
 
 ## App ID
 A 16-bit numeric field that acts as a filter, enabling a user-agent application to only select the messages addressed to it and ignore the rest. 
-The AppIDs are centrally managed by goTenna Inc. The ID of the official goTenna app is 0x3fff. 
+The AppIDs are centrally managed by goTenna Inc. The ID of the [official goTenna app](https://github.com/sybip/pyGT/wiki/goTenna-App) is 0x3fff. 
 
 ## GID (goTenna ID)
 This 6-byte field is the actual user/endpoint identity on the network, used in contact management, message addressing and routing. 
