@@ -29,5 +29,5 @@ The initial value of this hop counter field is called TTL (time-to-live) and rep
 In the goTenna mesh protocol, the TTL is set dynamically by the endpoint application for each message according to the protocol rules. 
 
 Examples: 
-* TTL=1 means the packet must not be forwarded at all; only nodes within the sender’s radio range can receive it. In the goTenna app, shouts have TTL=1
-* TTL=3 is the most commonly used value in the goTenna app, and is best illustrated by the textbook multi-hop mesh networking scenario: Alice → Charlie → Dave → Bob (fencepost warning: count the arrows, not the nodes)
+* TTL=1 means the packet must not be forwarded at all; only nodes within the sender’s radio range can receive it. In the [goTenna app](https://github.com/sybip/pyGT/wiki/goTenna-App), shouts have TTL=1
+* TTL=3 is the most commonly used value in the [goTenna app](https://github.com/sybip/pyGT/wiki/goTenna-App), and is best illustrated by the textbook multi-hop mesh networking scenario: Alice → Charlie → Dave → Bob (fencepost warning: count the arrows, not the nodes)
