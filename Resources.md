@@ -15,3 +15,8 @@ Studies, research, information and code related to the goTenna devices in genera
 
 
 Big Thanks everyone - without you we wouldn't be here today.
+
+### More public resources
+
+* [FCC application](https://fccid.io/2ABVK80085/)
+* [goTenna Mesh community forums](https://meshcommunity.gotenna.com/)
