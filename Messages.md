@@ -6,12 +6,12 @@ Let Alice and Bob be two goTenna Mesh users. Alice (sender) sends a message to B
 1. The application encodes the message in a standard format (that may include an encryption layer) and calculates and stores a [16-bit message hash ID](https://github.com/sybip/pyGT/wiki/GTH16-hash-algorithm) used to uniquely identify the message.
 1. The application then transmits the message to Alice’s GTM device via Bluetooth or USB/serial API. 
 1. Alice’s GTM device broadcasts the message on the radio packet network
-1. Other devices within the radio reception range receive the message and may re-broadcast it based on an ad-hoc mesh networking protocol, resulting in a multi-hop relay effect. 
-1. Upon receiving the message, Bob’s GTM device recalculates the [16-bit message hash ID](https://github.com/sybip/pyGT/wiki/GTH16-hash-algorithm) and broadcasts a small delivery confirmation packet referencing that ID
+1. Other devices within the radio reception range receive the message and may re-broadcast it according to the rules of the [mesh networking protocol](https://github.com/sybip/pyGT/wiki/Mesh-protocol), resulting in a multi-hop relay effect. 
+1. Upon receiving the message, Bob’s GTM device recalculates the [16-bit message hash ID](https://github.com/sybip/pyGT/wiki/GTH16-hash-algorithm) and broadcasts a small [acknowledgement](https://github.com/sybip/pyGT/wiki/Message-Acknowledgement-(ACK)) packet (ACK) referencing that ID
 1. Bob’s GTM device passes the message to Bob’s endpoint application via the API.
 1. The application decodes the text message (with optional decryption) and presents it to Bob. 
-1. The delivery confirmation (from step 6) is similarly relayed back to Alice’s GTM device.
-1. Alice’s device passes the delivery confirmation to Alice’s endpoint app via API.
+1. The ACK packet (from step 6) is similarly relayed back to Alice’s GTM device.
+1. Alice’s device passes the acknowledgement to Alice’s endpoint app via API.
 1. Alice’s app marks the message as delivered based on the hash ID match and informs Alice. 
 
 Not all types of messages follow the steps above exactly. For example, “shout” class messages don’t have a destination address and are displayed by all endpoints that can receive them, however they are not relayed by the network so their delivery is limited to the sender’s immediate radio range. 
