@@ -14,7 +14,7 @@ Let Alice and Bob be two goTenna Mesh users. Alice (sender) sends a message to B
 1. Alice’s device passes the acknowledgement to Alice’s endpoint app via API.
 1. Alice’s app marks the message as delivered based on the hash ID match and informs Alice. 
 
-Not all types of messages follow the steps above exactly. For example, “shout” class messages don’t have a destination address and are displayed by all endpoints that can receive them, however they are not relayed by the network so their delivery is limited to receivers in the sender’s immediate radio range. 
+Not all types of messages follow the steps above exactly. For example, “shout” class messages don’t have a destination address and are displayed by all endpoints that can receive them, however they are not relayed by the network so their delivery is limited to nodes in the sender’s immediate radio range. 
 
 ## Message format
 
