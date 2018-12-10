@@ -1,3 +1,5 @@
+The GTM contains a USB serial console, which is accessible by connecting the unit's USB port to a computer, and offers a command-line type interface for diagnostic and control. The serial port setting is: **9600 bps, 8n1, no echo**. 
+
 The listing below is based on the USB serial console help page from a GoTenna Mesh device running firmware 1.1.8
 
 | command | description |
