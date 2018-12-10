@@ -1,6 +1,16 @@
 GoTenna Mesh uses an undocumented proprietary ad-hoc mesh networking protocol with the commercial name **Aspen Grove**. 
 
-The protocol can be described as a datagram-oriented, adaptive TTL-controlled flood broadcast protocol. 
+User RamR (goTenna chief scientist) on the goTenna forums offered the following outline of the protocol:
+
+> (...) it is a protocol sometimes referred to as "flooding" which, in simplest terms, executes the following logic at each node when it receives a message:
+>
+> Source node: Set the max hops (called the Time to Live (TTL)) to 3 and transmit
+> Relay node: If I am the destination, deliver the packet to the app and stop; else, decrement the TTL by 1, and retransmit unless I have already retransmitted this message or the TTL is 0
+> (the "unless already transmitted" part is to prevent unnecessary looping of messages).
+>
+> It follows that as long as the destination is within 3 hops of the source, the message will make it (in the absence of channel or other errors). The destination may get multiple copies of the message via the different paths of length 3 or less between the source and the destination, which doesn't matter.
+
+(source: https://meshcommunity.gotenna.com/t/efficient-hopping/2202/20)
 
 ## Key concepts
 
