@@ -16,17 +16,32 @@ Let Alice and Bob be two goTenna Mesh users. Alice (sender) sends a message to B
 
 Not all types of messages follow the steps above exactly. For example, “shout” class messages don’t have a destination address and are displayed by all endpoints that can receive them, however they are not relayed by the network so their delivery is limited to nodes in the sender’s immediate radio range. 
 
+## Message class
+
+The message class is an 8-bit number that specifies the message delivery method. It is included in each message (as the first byte of the mandatory DEST element) and determines the message structure in terms of mandatory elements as well as formats. 
+
+Currently known message classes are:
+
+| Name (pyGT) | Numeric | Definition | Notes |
+| --- | --- | --- | --- |
+| MSG_CLASS_P2P | 0 | Peer-to-peer (or point-to-point) |
+| MSG_CLASS_GROUP | 1 | Multiparty (group) message |
+| MSG_CLASS_SHOUT | 2 | Shout (non-relay broadcast) |
+| MSG_CLASS_EMERG | 3 | Emergency (relay broadcast) |
+
 ## Message format
 
 The message data is encoded using a nested TLV (type-length-value) scheme. The type and length fields are 1 byte each and the value is between 0-255 bytes. 
 
 Example: 
 ```
-T L V(size:10)          T L V(size:3)
+T L V(len:10)          T L V(len:3)
 | | |                   | | |
 060a003fff555555555555aa0403ff0000
 ``` 
-represents an element of type 6, length 10 (bytes) whose value is the binary string 003fff555555555555aa, followed by a second element of type 4, length 3, value ff0000.
+represents an element of type 6, length 10 (bytes) whose value is the binary string `003fff555555555555aa`, followed by a second element of type 4, length 3, value `ff0000`.
+
+The [gtsnoop.py](https://github.com/sybip/pyGT/blob/master/gtsnoop.py) program can be used to examine the top level TLVs of message objects from Bluetooth traffic recordings. 
 
 ## Message elements
 
@@ -37,9 +52,9 @@ Here are the top level elements that we know about:
 
 | Name (pyGT) | Num | Definition | Format | Size | Use | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| MESG_TLV_DEST | 0x06 | Destination address | Fixed | 10 or 3 | R,T,A | 10-byte addr or 3-byte bcast, first byte is message class |
+| MESG_TLV_DEST | 0x06 | Destination address | Fixed | 10 or 3 | R,T,A | 10-byte addr or 3-byte bcast, first byte is [message class](#message-class) |
 | MESG_TLV_0x04 | 0x04 | Unknown | Fixed | 3 | R,T,A | unknown, reqd in some cases |
-| MESG_TLV_DATA | 0x05 | Main section of message | Hybrid | var | R,T,A | contains header TLV, followed by the content blob |
+| MESG_TLV_DATA | 0x05 | Main section of message | Hybrid | var | R,T,A | contains [header TLV](#message-header-element), followed by the content blob |
 | MESG_TLV_HOPS | 0x20 | Rx'd msg hops count | Fixed | 2 | R,A | - |
 | MESG_TLV_DLR  | 0x21 | Rx Delivery report | Fixed | 3 | R | created by device |
 | MESG_TLV_TTL  | 0x22 | Tx Message TTL | Fixed | 1 | T | set by sender app |
@@ -48,7 +63,7 @@ Here are the top level elements that we know about:
 
 (**R** = API Rx via OP_READMSG; **T** = API Tx via OP_SENDMSG; **A** = air protocol)
 
-Based on observations with firmware 1.1.8, these minimum requirements are enforced at firmware level (note that in all cases, DATA must contain a valid header TLV):
+Based on observations with firmware 1.1.8, these minimum requirements are enforced at firmware level (note that in all cases, DATA must contain a valid [header TLV](#message-header-element)):
 * app-to-device: 
   * if class = P2P: `DEST + 0x04 + DATA + TTL`
   * if class = (SHOUT, GROUP, EMERG): `DEST + DATA + TTL`
@@ -68,21 +83,30 @@ The [GTH16 hash](https://github.com/sybip/pyGT/wiki/GTH16-hash-algorithm) of thi
 cc0000ggggggggggggttttttttxxxxyy
 ```
 1. Encryption indicator: 0 = cleartext, 1 = content blob is encrypted
-1. Sender GID, rendered as a 64-bit int (top 16 bytes always zero)
+1. Sender GID, rendered as a 64-bit int (top 16 bits always zero)
 1. UNIX (Epoch) timestamp, a 32-bit int
 1. SeqNo0 - a 16-bit number with no role in message routing (in the goTenna app, it has a role in message encryption, otherwise it's safe to leave zero)
 1. SeqNo1 - an 8-bit number used in message hash calculation; specifically, this field is incremented before a message resend attempt in order to produce a different Hash ID and avoid the built-in duplicate message rejection mechanism of the mesh protocol, which is based on Hash ID matching. 
 
 ### MESG_TLV_DEST element
-A 10-byte format address:
+A 3-byte format address for broadcast messages or 10-byte address for addressed messages:
+```
+1 2
+| |
+ccaaaa
+```
 ```
 1 2   3           4
 | |   |           |
 ccaaaaggggggggggggtt
 ```
+1. Message Class
+1. App ID
+1. Destination GID
+1. Destination Tag
 
 ### MESG_TLV_0x04 element
-Unknown at the moment. Values sighted in the wild are: `ff0000` (most frequent) and `000000`. 
+Unknown at the moment, possibly related to delivery acknowledgements. Values sighted in the wild are: `ff0000` (most frequent) and `000000`. 
 
 ### MESG_TLV_DATA element
 A message Header element, TLV-encoded, followed by a blob of message content. The format/structure of this blob is application-defined and indifferent from a routing perspective. 
