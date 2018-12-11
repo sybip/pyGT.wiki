@@ -88,12 +88,27 @@ Unknown at the moment. Values sighted in the wild are: `ff0000` (most frequent) 
 A message Header element, TLV-encoded, followed by a blob of message content. The format/structure of this blob is application-defined and indifferent from a routing perspective. 
 
 ### MESG_TLV_HOPS element
+```
+1 2
+| |
+xxyy
+```
+1. Number of hops the message took to reach us
+1. Unknown 8-bit value
 
 ### MESG_TLV_DLR element
+This is the only element of a [message acknowledgement object](https://github.com/sybip/pyGT/wiki/Message-Acknowledgement-(ACK)). It is not found in regular messages. 
+```
+1 2
+| |
+xxyyyy
+```
+1. Number of hops the message took to deliver
+1. 16-bit message Hash ID
 
 ### MESG_TLV_TTL element
+A single byte indicating the maximum number of hops allowed on the mesh network. 
 
 ### MESG_TLV_MXRX element
 
 ### MESG_TLV_MXTX element
-
