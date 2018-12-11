@@ -1,6 +1,14 @@
-The complete internal representation of a goTenna address is 12 bytes long and contains 5 elements: an 8-bit Class ID, a 16-bit App ID, a 6-byte GID, an 8-bit tag and a 16-bit hash. 
-
-Example: `00 3fff 55:55:55:55:55:55 aa 58e4`
+The complete internal representation of a goTenna address is 12 bytes long and contains 5 elements: 
+```
+1  2    3                 4  5
+|  |    |                 |  |
+00 3fff 55:55:55:55:55:55 aa 58e4
+```
+1. an 8-bit **Class ID**,
+1. a 16-bit **App ID**, 
+1. a 6-byte **GID**, 
+1. an 8-bit **Tag** and 
+1. a 16-bit **Hash**. 
 
 Most functions and data structures, however, use shortened versions of this format, with one or more fields excluded for redundancy reasons. 
 
@@ -16,7 +24,7 @@ In reality, the shout and emergency messages don’t use a destination address, 
 
 ## App ID
 A 16-bit numeric field that acts as a filter, enabling a user-agent application to only select the messages addressed to it and ignore the rest. 
-The AppIDs are centrally managed by goTenna Inc. The ID of the [official goTenna app](https://github.com/sybip/pyGT/wiki/goTenna-App) is 0x3fff. 
+App IDs are centrally managed by goTenna Inc. The AppID of the [official goTenna app](https://github.com/sybip/pyGT/wiki/goTenna-App) is 0x3fff. 
 
 ## GID (goTenna ID)
 This 6-byte field is the actual user/endpoint identity on the network, used in contact management, message addressing and routing. 
