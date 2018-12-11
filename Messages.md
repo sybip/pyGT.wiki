@@ -30,7 +30,7 @@ represents an element of type 6, length 10 (bytes) whose value is the binary str
 
 ## Message elements
 
-### Top level elements
+### Top level elements overview
 The top level elements are generally application-independent and required for every message. Their presence and syntax are enforced by the GTM firmware, and any deviation from standard is likely to result in nondelivery. 
 
 Here are the top level elements that we know about:
@@ -57,4 +57,43 @@ Based on observations with firmware 1.1.8, these minimum requirements are enforc
   * if class = (SHOUT, GROUP, EMERG): `DEST + DATA + HOPS`
   * if ACK: `DLR` only
 * device-to-device (air protocol) is insufficiently understood currently
+
+### Message header element
+Is always present at the beginning of the top level DATA element, as a TLV field of type 0xfb, length 16 bytes (0x10) and a fixed format. 
+
+The [GTH16 hash](https://github.com/sybip/pyGT/wiki/GTH16-hash-algorithm) of this element gives the message Hash ID, used in mesh routing and [ACK packets](https://github.com/sybip/pyGT/wiki/Message-Acknowledgement-(ACK)).
+```
+1 2               3       4   5
+| |               |       |   |
+cc0000ggggggggggggttttttttxxxxyy
+```
+1. Encryption indicator: 0 = cleartext, 1 = content blob is encrypted
+1. Sender GID, rendered as a 64-bit int (top 16 bytes always zero)
+1. UNIX (Epoch) timestamp, a 32-bit int
+1. SeqNo0 - a 16-bit number with no role in message routing (in the goTenna app, it has a role in message encryption, otherwise it's safe to leave zero)
+1. SeqNo1 - an 8-bit number used in message hash calculation; specifically, this field is incremented before a message resend attempt in order to produce a different Hash ID and avoid the built-in duplicate message rejection mechanism of the mesh protocol, which is based on Hash ID matching. 
+
+### MESG_TLV_DEST element
+A 10-byte format address:
+```
+1 2   3           4
+| |   |           |
+ccaaaaggggggggggggtt
+```
+
+### MESG_TLV_0x04 element
+Unknown at the moment. Values sighted in the wild are: `ff0000` (most frequent) and `000000`. 
+
+### MESG_TLV_DATA element
+A message Header element, TLV-encoded, followed by a blob of message content. The format/structure of this blob is application-defined and indifferent from a routing perspective. 
+
+### MESG_TLV_HOPS element
+
+### MESG_TLV_DLR element
+
+### MESG_TLV_TTL element
+
+### MESG_TLV_MXRX element
+
+### MESG_TLV_MXTX element
 
