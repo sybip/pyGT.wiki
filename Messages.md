@@ -21,3 +21,34 @@ Not all types of messages follow the steps above exactly. For example, â€œshoutâ
 The message data is encoded using a nested TLV (type-length-value) scheme. The type and length fields are 1 byte each and the value is between 0-255 bytes. 
 
 Example: `060a003fff555555555555aa0403ff0000` represents an element of type 6, length 10 bytes whose value is the binary string 003fff555555555555aa, followed by a second element of type 4, length 3, value ff0000, or `06/0a/003fff555555555555aa 04/03/ff0000`.
+
+## Message elements
+
+### Top level elements
+The top level elements are generally application-independent and required for every message. Their presence and syntax are enforced by the GTM firmware, and any deviation from standard is likely to result in nondelivery. 
+
+Here are the top level elements that we know about:
+
+| Name (pyGT) | Num | Definition | Format | Size | Use | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| MESG_TLV_DEST | 0x06 | Destination address | Fixed | 10 or 3 | R,T,A | 10-byte addr or 3-byte bcast, first byte is message class |
+| MESG_TLV_0x04 | 0x04 | Unknown | Fixed | 3 | R,T,A | unknown, reqd in some cases |
+| MESG_TLV_DATA | 0x05 | Main section of message | Hybrid | var | R,T,A | contains header TLV, followed by the content blob |
+| MESG_TLV_HOPS | 0x20 | Rx'd msg hops count | Fixed | 2 | R,A | - |
+| MESG_TLV_DLR  | 0x21 | Rx Delivery report | Fixed | 3 | R | created by device |
+| MESG_TLV_TTL  | 0x22 | Tx Message TTL | Fixed | 1 | T | set by sender app |
+| MESG_TLV_MXRX | 0x23 | Mesh metadata RX | Fixed | 17 | A | stripped by device |
+| MESG_TLV_MXTX | 0x24 | Mesh metadata TX | Fixed | 21 | A | appended by device |
+
+(**R** = API Rx via OP_READMSG; **T** = API Tx via OP_SENDMSG; **A** = air protocol)
+
+Based on observations with firmware 1.1.8, these minimum requirements are enforced at firmware level (note that in all cases, DATA must contain a valid header TLV):
+* app-to-device: 
+  * if class = P2P: `DEST + 0x04 + DATA + TTL`
+  * if class = (SHOUT, GROUP, EMERG): `DEST + DATA + TTL`
+* device-to-app:  
+  * if class = P2P: `DEST + 0x04 + DATA + HOPS`
+  * if class = (SHOUT, GROUP, EMERG): `DEST + DATA + HOPS`
+  * if ACK: `DLR` only
+* device-to-device (air protocol) is insufficiently understood currently
+
