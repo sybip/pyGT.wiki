@@ -14,13 +14,13 @@ Most functions and data structures, however, use shortened versions of this form
 
 ## Class
 A 1-byte field indicating the class of messages that the address can receive. 
-In theory, this field mirrors the “message class” field in the message headers, with the possible values:
+In theory, this field is the same as the [“message class”](https://github.com/sybip/pyGT/wiki/Messages#message-class) field in the message headers, with the possible values:
 * 0 - peer-to-peer
 * 1 - multiparty
 * 2 - shout
 * 3 - emergency
 
-In reality, the shout and emergency messages don’t use a destination address, so the only meaningful values in an addressing context are 0 and 1. 
+In practice, the shout and emergency messages don’t use a destination address, so the only meaningful values in an addressing context are 0 and 1. 
 
 ## App ID
 A 16-bit numeric field that acts as a filter, enabling a user-agent application to only select the messages addressed to it and ignore the rest. 
