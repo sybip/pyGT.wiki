@@ -10,7 +10,7 @@ Let Alice and Bob be two goTenna Mesh users. Alice (sender) sends a message to B
 1. Upon receiving the message, Bob’s GTM device recalculates the [16-bit message hash ID](https://github.com/sybip/pyGT/wiki/GTH16-hash-algorithm) and broadcasts a small [acknowledgement](https://github.com/sybip/pyGT/wiki/Message-Acknowledgement-(ACK)) packet (ACK) referencing that ID
 1. Bob’s GTM device passes the message to Bob’s endpoint application via the API.
 1. The application decodes the text message (with optional decryption) and presents it to Bob. 
-1. The ACK packet (from step 6) is similarly relayed back to Alice’s GTM device.
+1. The ACK packet (from step 6) is similarly relayed until it reaches Alice’s GTM device.
 1. Alice’s device passes the acknowledgement to Alice’s endpoint app via API.
 1. Alice’s app marks the message as delivered based on the hash ID match and informs Alice. 
 
