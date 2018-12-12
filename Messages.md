@@ -3,7 +3,7 @@ Messages are the payload of the goTenna Mesh network.
 ## Message lifecycle 
 Let Alice and Bob be two goTenna Mesh users. Alice (sender) sends a message to Bob (destination).
 1. Alice composes a text message in the endpoint application running on smartphone, tablet or computer. 
-1. The application encodes the message in a standard format (that may include an encryption layer) and calculates and stores a [16-bit message hash ID](https://github.com/sybip/pyGT/wiki/GTH16-hash-algorithm) used to uniquely identify the message.
+1. The application encodes the message in a [standard format](#message-format) (that may include an encryption layer) and calculates and stores a [16-bit message hash ID](https://github.com/sybip/pyGT/wiki/GTH16-hash-algorithm) used to uniquely identify the message.
 1. The application then transmits the message to Alice’s GTM device via Bluetooth or USB/serial API. 
 1. Alice’s GTM device broadcasts the message on the radio packet network
 1. Other devices within the radio reception range receive the message and may re-broadcast it according to the rules of the [mesh networking protocol](https://github.com/sybip/pyGT/wiki/Mesh-protocol), resulting in a multi-hop relay effect. 
@@ -93,7 +93,8 @@ The message content element is the message's payload section. Positionally, it i
 
 IMPORTANT: the message content is **not a TLV element**. While it may contain a TLV *structure* in some applications, it is not TLV-encoded *itself*. 
 
-Example - position of the message content element inside the [DATA element](#mesg_tlv_data-element). In this example, the content element is 5 bytes long and consists of the byte string `68656c6c6f`, or "hello" in ASCII. Note the absence of a TLV envelope. 
+Example - position of the message content element inside the [DATA element](#mesg_tlv_data-element), shown here with its top-level TLV envelope. 
+In this example, the content element is 5 bytes long and consists of the byte string `68656c6c6f`, or "hello" in ASCII. Note the absence of a TLV envelope. 
 ```
 T L V(DATA)
 | | |<------------------------------------------->|
