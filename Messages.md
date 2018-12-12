@@ -35,7 +35,7 @@ The message data is encoded using a nested TLV (type-length-value) scheme. The t
 
 Example: 
 ```
-T L V(len:10)          T L V(len:3)
+T L V(len:10)           T L V(len:3)
 | | |                   | | |
 060a003fff555555555555aa0403ff0000
 ``` 
@@ -48,7 +48,7 @@ The [gtsnoop.py](https://github.com/sybip/pyGT/blob/master/gtsnoop.py) program c
 ### Top level elements overview
 The top level elements are generally application-independent and required for every message. Their presence and syntax are enforced by the GTM firmware, and any deviation from standard is likely to result in nondelivery. 
 
-Here are the top level elements that we know about:
+These are the top level elements that we know about:
 
 | Name (pyGT) | Num | Definition | Format | Size | Use | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
