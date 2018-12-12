@@ -89,7 +89,7 @@ cc0000ggggggggggggttttttttxxxxyy
 1. SeqNo1 - an 8-bit number used in message hash calculation; specifically, this field is incremented before a message resend attempt in order to produce a different Hash ID and avoid the built-in duplicate message rejection mechanism of the mesh protocol, which is based on Hash ID matching. 
 
 ### Message content element
-The message content element is the message's payload section. Positionally, it is the remainder of the DATA top level element past the end of the [message header](#message-header-element) TLV. The format/structure of the message content element is application-specific and indifferent from a routing perspective. 
+The message content element is the message's payload section. Positionally, it is the remainder of the DATA top level element past the end of the [message header](#message-header-element) TLV. The format/structure of the message content element is application-specific and indifferent from a routing perspective.
 
 IMPORTANT: the message content is **not a TLV element**. While it may contain a TLV *structure* in some applications, it is not TLV-encoded *itself*. 
 
@@ -102,6 +102,7 @@ T L V(DATA)
     | | |<----------------------------->|<------->|
     T L V(HEAD)                         Content
 ```
+See also: [GTA Message Formats](https://github.com/sybip/pyGT/wiki/GTA-Message-Formats) for more information about the structure of the message content blob in the [goTenna App](https://github.com/sybip/pyGT/wiki/goTenna-App). 
 
 ### MESG_TLV_DEST element
 A 3-byte format address for broadcast messages or 10-byte address for addressed messages:
