@@ -36,8 +36,8 @@ Example:
 To conserve network resources and optimize performance, there is a limit on the number of hops that a protocol packet is allowed to be relayed. Each packet has a downcounter field, which is decremented every time the packet passes through a network node. When the value reaches zero, the packet is no longer re-transmitted. 
 The initial value of this hop counter field is called TTL (time-to-live) and represents the maximum number of hops that the packet may be forwarded by the network. 
 
-In the goTenna mesh protocol, the TTL is set dynamically by the endpoint application for each message according to the protocol rules. 
+In the goTenna mesh protocol, the TTL is set dynamically by the endpoint application for each [message](https://github.com/sybip/pyGT/wiki/Messages#mesg_tlv_ttl-element) according to the protocol rules. 
 
 Examples: 
-* TTL=1 means the packet must not be forwarded at all; only nodes within the sender’s radio range can receive it. In the [goTenna app](https://github.com/sybip/pyGT/wiki/goTenna-App), shouts have TTL=1
+* TTL=1 means the packet must not be forwarded at all; only nodes within the sender’s radio range can receive it. In the [goTenna app](https://github.com/sybip/pyGT/wiki/goTenna-App), [shout class messages](https://github.com/sybip/pyGT/wiki/Messages#message-class) ("shouts") have TTL=1
 * TTL=3 is the most commonly used value in the [goTenna app](https://github.com/sybip/pyGT/wiki/goTenna-App), and is best illustrated by the textbook multi-hop mesh networking scenario: Alice → Charlie → Dave → Bob (fencepost warning: count the arrows, not the nodes)
