@@ -88,6 +88,20 @@ cc0000ggggggggggggttttttttxxxxyy
 1. SeqNo0 - a 16-bit number with no role in message routing (in the goTenna app, it has a role in message encryption, otherwise it's safe to leave zero)
 1. SeqNo1 - an 8-bit number used in message hash calculation; specifically, this field is incremented before a message resend attempt in order to produce a different Hash ID and avoid the built-in duplicate message rejection mechanism of the mesh protocol, which is based on Hash ID matching. 
 
+### Message content element
+The message content element is the message's payload section. Positionally, it is the remainder of the DATA top level element past the end of the [message header](#message-header-element) TLV. The format/structure of the message content element is application-specific and indifferent from a routing perspective. 
+
+IMPORTANT: the message content is **not a TLV element**. While it may contain a TLV *structure* in some applications, it is not TLV-encoded *itself*. 
+
+Example - position of the message content element inside the [DATA element](#mesg_tlv_data-element). In this example, the content element is 5 bytes long and consists of the byte string `68656c6c6f`, or "hello" in ASCII. Note the absence of a TLV envelope. 
+```
+T L V(DATA)
+| | |<------------------------------------------->|
+0517fb100000001111111111115aaaaaaa00010168656c6c6f
+    | | |<----------------------------->|<------->|
+    T L V(HEAD)                         Content
+```
+
 ### MESG_TLV_DEST element
 A 3-byte format address for broadcast messages or 10-byte address for addressed messages:
 ```
@@ -109,7 +123,7 @@ ccaaaaggggggggggggtt
 Unknown at the moment, possibly related to delivery acknowledgements. Values sighted in the wild are: `ff0000` (most frequent) and `000000`. 
 
 ### MESG_TLV_DATA element
-A message Header element, TLV-encoded, followed by a blob of message content. The format/structure of this blob is application-specific and indifferent from a routing perspective. 
+A [message header](#message-header-element) element, TLV-encoded, followed by the [message content](#message-content-element) blob. 
 
 ### MESG_TLV_HOPS element
 ```
