@@ -109,7 +109,7 @@ ccaaaaggggggggggggtt
 Unknown at the moment, possibly related to delivery acknowledgements. Values sighted in the wild are: `ff0000` (most frequent) and `000000`. 
 
 ### MESG_TLV_DATA element
-A message Header element, TLV-encoded, followed by a blob of message content. The format/structure of this blob is application-defined and indifferent from a routing perspective. 
+A message Header element, TLV-encoded, followed by a blob of message content. The format/structure of this blob is application-specific and indifferent from a routing perspective. 
 
 ### MESG_TLV_HOPS element
 ```
