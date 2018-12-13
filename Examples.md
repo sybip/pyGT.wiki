@@ -1,7 +1,9 @@
 ## Dissection of a real goTenna message
 
-In this example, we will parse a real goTenna mesh network message using the knowledge, concepts and formats from the [Messages](https://github.com/sybip/pyGT/wiki/Messages) page. Some informative commentary will be included in blockquote, for example:
-> Help, I'm trapped in a comment factory on Github!
+In this example, we will parse a real goTenna mesh network message using the knowledge, concepts and formats from the [Messages](https://github.com/sybip/pyGT/wiki/Messages) page (READ IT FIRST). 
+
+Some informative commentary will be included in blockquote, for example:
+> Help, I'm trapped in a GitHub comment factory!
 
 ### Start here
 Take an encoded message object in network format:
@@ -25,7 +27,7 @@ V=003fff55555555555500
 | 3 | DestGID | 55:55:55:55:55:55 | Destination GID (9382 4992 2368 85) |
 | 4 | DestTag | 0x00 | No extra tag |
 
-> This is the [message destination](https://github.com/sybip/pyGT/wiki/Messages#mesg_tlv_dest-element) element, usually the first top-level element of a message. It tells us WHO the message is addressed to, but also, very importantly, HOW: the message Class and App ID, which will inform our further processing of the message. In our case, we have a point-to-point class message formatted for the goTenna app.
+> This is the [message destination](https://github.com/sybip/pyGT/wiki/Messages#mesg_tlv_dest-element) element, usually the first top-level element of a message. It tells us WHO the message is addressed to, but also, very importantly, HOW: the message Class and App ID, which will inform our further processing of the message. In our case, we have a [point-to-point class](https://github.com/sybip/pyGT/wiki/Messages#message-class) message formatted for the [goTenna app](https://github.com/sybip/pyGT/wiki/goTenna-App).
 
 ### Second TLV element
 ```
