@@ -4,6 +4,6 @@ The manufacturer publishes a [simple app for iOS and Android](https://github.com
 
 The [hardware](https://github.com/sybip/pyGT/wiki/GTM-Hardware), firmware, [endpoint app](https://github.com/sybip/pyGT/wiki/goTenna-App) and SDK are all proprietary closed-source and there is virtually no technical documentation on any aspect of the system’s operation. 
 
-[This project](https://github.com/sybip/pyGT) attempts to collect, organize and develop open-source information, code and resources with the goal of enabling fully trustless open-source development on the goTenna platform without relying on any restricted components. 
+[This project](https://github.com/sybip/pyGT) attempts to collect, organize and develop open-source information, code and resources with the goal of enabling fully transparent open-source development on the goTenna platform without relying on any restricted components. 
 
 Any suggestions, corrections or contributions, please use the [issues](https://github.com/sybip/pyGT/issues) section, or bitmessage to [sybip](https://github.com/sybip) at BM-2cW2P5qmucxH4jWP2JEyqKA12VhTJibUXL. 
