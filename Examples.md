@@ -75,5 +75,18 @@ V=01e4
 
 > This is the Hops element, it indicates the number of hops in the network path from source to destination and is usually the last element of an inbound message. In our case, the message was a direct delivery, no relaying involved. 
 
-> We have cleanly reached the end of message, with no short reads or extra bytes. This provides some assurance that the parsing was correct. 
+> We have reached the end of message cleanly, with no short reads nor extra bytes. This provides some assurance that the parsing was correct. 
 
+### All message fields
+| Field | Value |
+| --- | --- |
+| Msg Class | point-to-point |
+| App ID | goTenna App |
+| From GID | 9265 2179 8339 24 |
+| Dest GID | 9382 4992 2368 85 |
+| Dest Tag | 0 |
+| Date-Time | 2018-12-12 13:45:53 |
+| Hops | Direct |
+| SeqNo0,1 | 0x0012, 0x01 |
+| Encrypted | Yes |
+| Content | 12 bytes ciphertext |
