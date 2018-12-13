@@ -1,5 +1,8 @@
 ## Dissection of a real message from the goTenna Mesh network
 
+In this example, we will parse a real goTenna network message using the knowledge, concepts and formats from the [Messages](https://github.com/sybip/pyGT/wiki/Messages) page. Some informative commentary will be included in blockquote, for example:
+> Help, I'm trapped in a comment factory on Github!
+
 `060a003fff555555555555000403ff0000051efb100100005444444444445c1111110012012e32425b5f29fec88feabcee200201e4`
 
 Start reading TLV elements from the beginning of the string.
@@ -20,7 +23,7 @@ V=003fff55555555555500
 | 3 | DestGID | 55:55:55:55:55:55 | Destination GID (9382 4992 2368 85) |
 | 4 | DestTag | 0x00 | No extra tag |
 
-> This is the message destination element, usually the first top-level element of a message. It tells us who the message is addressed to, but also, very importantly, the message Class and App ID, which will inform our further processing of the message. In our case, we have a point-to-point class message formatted for the goTenna app.
+> This is the [message destination](https://github.com/sybip/pyGT/wiki/Messages#mesg_tlv_dest-element) element, usually the first top-level element of a message. It tells us who the message is addressed to, but also, very importantly, the message Class and App ID, which will inform our further processing of the message. In our case, we have a point-to-point class message formatted for the goTenna app.
 
 ### Second TLV element
 ```
@@ -54,11 +57,11 @@ V=0100005444444444445c111111001201
 | 4 | SeqNo0 | 0x0012 | |
 | 5 | SeqNo1 | 0x01 | |
 
-The content blob (encrypted with goTenna app proprietary algorithm) is:
+The content blob is:
 ```
 C=2e32425b5f29fec88feabcee
 ```
-> The decryption of the content blob is outside the scope of this exercise, however, some out-of-band analysis is possible based on its length and knowledge of the goTenna app content format.
+> We know, from the AppID and Encryption fields, that the content blob is encrypted with goTenna app proprietary algorithm. The decryption of the blob is outside the scope of this exercise, however, some out-of-band analysis is possible based on its length and knowledge of the goTenna app content format.
 
 ### Fourth (and last) TLV element
 ```
