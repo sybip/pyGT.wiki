@@ -152,3 +152,7 @@ A single byte indicating the maximum number of hops allowed on the mesh network.
 ### MESG_TLV_MXRX element
 
 ### MESG_TLV_MXTX element
+
+## Advanced examples
+* [Dissection of a real goTenna message](https://github.com/sybip/pyGT/wiki/Examples#dissection-of-a-real-gotenna-message)
+* [Instant Gratification Sample Code](https://gist.github.com/sybip/e64c97f3ee46ee3c534fd4aeeacced08) - send a goTenna message in 30 seconds, 110 lines of code
