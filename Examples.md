@@ -65,7 +65,7 @@ The content blob is:
 ```
 C=2e32425b5f29fec88feabcee
 ```
-> We know, from the AppID and Encryption fields, that the content blob is encrypted with the [goTenna app](https://github.com/sybip/pyGT/wiki/goTenna-App)'s proprietary [algorithm](https://github.com/sybip/pyGT/wiki/GTE256-algorithm). The decryption of the blob is outside the scope of this exercise, however, some out-of-band analysis is possible based on its length and knowledge of the [goTenna app content formats](https://github.com/sybip/pyGT/wiki/GTA-Message-Formats).
+> We know, from the AppID and Encryption fields, that the content blob is encrypted with [goTenna app](https://github.com/sybip/pyGT/wiki/goTenna-App)'s proprietary [algorithm](https://github.com/sybip/pyGT/wiki/GTE256-algorithm). The decryption of the blob is outside the scope of this exercise, however, some out-of-band analysis is possible based on its length and knowledge of the [goTenna app content formats](https://github.com/sybip/pyGT/wiki/GTA-Message-Formats).
 
 ### Fourth (and last) TLV element
 ```
