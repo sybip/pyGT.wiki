@@ -23,7 +23,7 @@ V=003fff55555555555500
 | Item | Name | Value | Notes |
 | --- | --- | --- | --- |
 | 1 | Class | 0x00 | CLASS_P2P |
-| 2 | AppID | 0x3fff | goTenna app |
+| 2 | AppID | 0x3fff | [goTenna app](https://github.com/sybip/pyGT/wiki/goTenna-App) |
 | 3 | DestGID | 55:55:55:55:55:55 | Destination GID (9382 4992 2368 85) |
 | 4 | DestTag | 0x00 | No extra tag |
 
