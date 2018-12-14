@@ -102,7 +102,7 @@ T L V(DATA)
     | | |<----------------------------->|<------->|
     T L V(HEAD)                         Content
 ```
-See also: [GTA Message Formats](https://github.com/sybip/pyGT/wiki/GTA-Message-Formats) for more information about the structure of the message content blob in the [goTenna App](https://github.com/sybip/pyGT/wiki/goTenna-App). 
+See also: [GTA Message Format](https://github.com/sybip/pyGT/wiki/GTA-Message-Format) for more information about the structure of the message content blob in the [goTenna App](https://github.com/sybip/pyGT/wiki/goTenna-App). 
 
 ### MESG_TLV_DEST element
 A 3-byte format address for broadcast messages or 10-byte address for addressed messages:
