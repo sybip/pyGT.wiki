@@ -25,3 +25,7 @@ These are the goTenna content elements that we know so far:
 | MSGB_TLV_GLST | 0x0c | New Group member list | array | var | 5 | |
 | MSGB_TLV_GKEY | 0x0d | New Group shared key | string | 32 | 5 | 256-bit key |
 | MSGB_TLV_PUBK | 0xfc | EC public key | string | 49 | 14, 15 | compressed format |
+
+### MSGB_TLV_TYPE element
+Indicates the content type of the message and appears to be the only mandatory element. 
+The format of the field appears to be a *numeral formatted as a decimal string*, for example the value `14` would be formatted as `0x3134` rather than `0x0e` as one might expect. 
