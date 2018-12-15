@@ -27,5 +27,20 @@ These are the goTenna content elements that we know so far:
 | MSGB_TLV_PUBK | 0xfc | EC public key | string | 49 | 14, 15 | compressed format |
 
 ### MSGB_TLV_TYPE element
-Indicates the content type of the message and appears to be the only mandatory element. 
+Usually the first element in the blob, it indicates the content type of the message and appears to be the only mandatory element. 
 The format of the field appears to be a *numeral formatted as a decimal string*, for example the value `14` would be formatted as `0x3134` rather than `0x0e` as one might expect. 
+
+Here are some content types observed in the wild:
+
+| Name (pyGT) | Num | Definition |
+| --- | --- | --- |
+| TYPE_TEXT | 0 | Plain text - the default and most common type |
+| TYPE_TEXT_LCTN | 1 | Text message with location attached |
+| TYPE_LCTN_RES | 2 | Location response |
+| TYPE_LCTN_REQ | 3 | Location request |
+| TYPE_TEXT_LREQ | 4 | Text message with location request |
+| TYPE_GROUP_KEY | 5 | Group setup information: GID, KEY and members |
+| TYPE_PING | 7 | ping report (no action reqd, GTM unit replies) |
+| TYPE_PUBK_REQ | 14 | public key exchange request |
+| TYPE_PUBK_RES | 15 | public key exchange response |
+
