@@ -20,7 +20,7 @@ These are the goTenna content elements that we know so far:
 | MSGB_TLV_NICK | 0x03 | Sender nickname | string | var | 0 |
 | MSGB_TLV_TEXT | 0x04 | Message text | string | var | 0 |
 | MSGB_TLV_GDST | 0x05 | Destination GID in group msgs | 64-bit int | 8 | 4 |
-| MSGB_TLV_GPOS | 0x06 | Geoposition object | TLV | var | 2, | |
+| MSGB_TLV_LCTN | 0x06 | Location object | TLV | var | 2, | |
 | MSGB_TLV_GGID | 0x0b | New Group GID | 64-bit int | 8 | 5 | |
 | MSGB_TLV_GLST | 0x0c | New Group member list | array | var | 5 | |
 | MSGB_TLV_GKEY | 0x0d | New Group shared key | string | 32 | 5 | 256-bit key |
