@@ -44,3 +44,21 @@ Here are some content types observed in the wild:
 | TYPE_PUBK_REQ | 14 | public key exchange request |
 | TYPE_PUBK_RES | 15 | public key exchange response |
 
+### MSGB_TLV_NICK
+An informational text field that is displayed alongside the sender GID as a “sender nickname”. In the goTenna app, it is set automatically to the initials of the user’s configured name and cannot be changed. 
+
+### MSGB_TLV_TEXT
+The message body text. 
+
+### MSGB_TLV_GDST
+Indicates an individual destination GID in some group messages - for example, a location request made to another member of the group, posted in the group chat. 
+
+### MSGB_TLV_LCTN 
+A GPS location element, with a nested TLV format. 
+
+### MSGB_TLV_GGID, MSGB_TLV_GLST, MSGB_TLV_GKEY
+These 3 elements appear together in TYPE_GROUP_KEY messages, sent by the creator of a multiparty chat group to the intended group members and comprise the bootstrap settings of the group:
+* **MSGB_TLV_GGID** is the new group GID, in 64-bit format (top 16 bits always zero)
+* **MSGB_TLV_GLST** is the group member list
+* **MSGB_TLV_GKEY** is the 256-bit group shared secret key
+
