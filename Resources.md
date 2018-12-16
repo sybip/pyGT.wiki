@@ -13,8 +13,10 @@ Studies, research, information and code related to the goTenna devices in genera
 * [gr-gotenna](https://github.com/tkuester/gr-gotenna) is a GNU Radio Module for capturing goTenna traffic off the air using an SDR. Originally targeted at the first generation goTenna, it helped our understanding of the goTenna Mesh air protocol, which turned out to be very similar.
 * [Defcon25 slides](https://github.com/tkuester/slide_decks/raw/master/2017_Gotenna_RE.pdf) related to the gr-gotenna project (also youtube pKP74WGa_s0)
 
+### [Ram Ramanathan](https://sites.google.com/site/ramanathanatbbn/), goTenna Chief Scientist
+* multiple research papers on ad-hoc and mesh networking
 
-Big Thanks everyone - without you we wouldn't be here today.
+Big Thanks everyone - without your work we wouldn't be here today.
 
 ### More public resources
 
