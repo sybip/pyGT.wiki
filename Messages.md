@@ -150,8 +150,42 @@ xxyyyy
 A single byte indicating the maximum number of hops allowed on the mesh network. 
 
 ### MESG_TLV_MXRX element
+The "Mesh TLV RX" element is part of the messages received over the air and contains information used in relaying. It is removed from messages prior to API and is therefore invisible to the user. Most of its fields are not well understood; the field names are based on GTM firmware logs, version 1.1.8.
+
+**IMPORTANT**: Unlike most data structures, the 16-bit fields in the MESG_TLV_MXRX element (also MESG_TLV_MXTX) are **little-endian**. 
+```
+1 2 3 4 5   6   7   8 9 a b   c d
+| | | | |   |   |   | | | |   | |
+aabbccddeeeeffffgggghhiijjkkkkllmm
+```
+| | Name | Definition | Size | Notes |
+| --- | --- | --- |  --- | --- |
+| 1 | TTL | | 8b | |
+| 2 | TTL# | | 8b | |
+| 3 | ackMsg | | 8b | |
+| 4 | rxHop | | 8b | |
+| 5 | msgIdHash | | 16b LE | |
+| 6 | prevSdr | | 16b LE | previous Sender ID? |
+| 7 | currSdr | | 16b LE | current Sender ID? |
+| 8 | prFld | | 8b | |
+| 9 | bdcst | | 8b | |
+| a | isCN | | 8b | |
+| b | tgtRcv | | 16b LE | |
+| c | isPLI | | 8b | |
+| d | ? | | 8b | |
 
 ### MESG_TLV_MXTX element
+The "Mesh TLV TX" element is part of the messages sent over the air and contains information used in relaying. It is appended to messages by the GTM firmware after submission via API and is therefore invisible to the user. Most of its fields are not well understood; the field names are based on GTM firmware logs, version 1.1.8.
+```
+1 2 3 4 5   6   7   8 9 a b   c d e
+| | | | |   |   |   | | | |   | | |
+aabbccddeeeeffffgggghhiijjkkkkllmmxxxxxxxx
+```
+| | Name | Definition | Size | Notes |
+| --- | --- | --- |  --- | --- |
+| 1-c | | same as RX above |
+| d | method | | 8b | |
+| e | unnamed | unknown | 32b |  |
 
 ## Advanced examples
 * [Dissection of a real goTenna message](https://github.com/sybip/pyGT/wiki/Examples#dissection-of-a-real-gotenna-message)
