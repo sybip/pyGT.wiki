@@ -1,6 +1,6 @@
 GoTenna Mesh uses an undocumented proprietary ad-hoc mesh networking protocol with the commercial name **Aspen Grove**. 
 
-User RamR (goTenna chief scientist) on the goTenna forums offered the following outline of the protocol:
+Ram Ramanathan, goTenna Chief Scientist and user RamR on the goTenna forums, offered the following outline of the protocol:
 
 > (...) it is a protocol sometimes referred to as "flooding" which, in simplest terms, executes the following logic at each node when it receives a message:
 >
