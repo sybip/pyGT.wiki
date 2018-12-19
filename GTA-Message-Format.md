@@ -62,3 +62,5 @@ These 3 elements appear together in TYPE_GROUP_KEY messages, sent by the creator
 * **MSGB_TLV_GLST** is the group member list
 * **MSGB_TLV_GKEY** is the 256-bit group shared secret key
 
+### MSGB_TLV_PUBK
+An elliptic curve SECP384R1 public key in compressed point format, usually transmitted as part of a key exchange. 
