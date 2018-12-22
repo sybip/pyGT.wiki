@@ -12,7 +12,7 @@ Hold SW1 pressed for 2 seconds. This will turn the device on from an OFF state a
 ## Troubleshooting
 
 ### Fast blinking red light when plugged into USB power
-It means the internal battery is disconnected or damaged. From experience, the GTM can power on and operate without a battery, on external power alone. 
+It means the internal battery is disconnected or damaged. 
 
 ### Fast blinking white light when powered on, device not pairing
 It indicates that a firmware update did not complete correctly, resulting in an incompatible combination of firmware modules. The [serial console](https://github.com/sybip/pyGT/wiki/GTM-Serial-Console) logs will usually contain relevant information. 
