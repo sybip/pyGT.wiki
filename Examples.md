@@ -78,7 +78,7 @@ V=01e4
 | Item | Name | Value | Notes |
 | --- | --- | --- | --- |
 | 1 | Hops | 0x01 | Direct delivery |
-| 2 | ? | 0xe4 | unknown |
+| 2 | dChRSSI | 0xe4 | -28dBm |
 
 > This is the [HOPS element](https://github.com/sybip/pyGT/wiki/Messages#mesg_tlv_hops-element), it indicates the number of [hops](https://github.com/sybip/pyGT/wiki/Mesh-protocol#hops) in the network path from source to destination and is usually the last element of an inbound message. In our case, the message was a direct delivery, no relaying involved. 
 
@@ -94,6 +94,7 @@ V=01e4
 | Dest Tag | 0 |
 | Date-Time | 2018-12-12 13:45:53 |
 | Hops | Direct |
+| RSSI | -28dBm (STRONG) |
 | SeqNo0,1 | 0x0012, 0x01 |
 | Encrypted | Yes |
 | Content | 12 bytes ciphertext |
