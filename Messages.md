@@ -134,7 +134,7 @@ A [message header](#message-header-element) element, TLV-encoded, followed by th
 xxyy
 ```
 1. Number of hops the message took to reach us
-1. Unknown 8-bit value
+1. Field `d` of (hidden) MXRX element - probably Data Channel RSSI
 
 ### MESG_TLV_DLR element
 This is the only element of a [message acknowledgement object](https://github.com/sybip/pyGT/wiki/Message-Acknowledgement-(ACK)). It is not found in regular messages. 
@@ -150,7 +150,7 @@ xxyyyy
 A single byte indicating the maximum number of hops allowed on the mesh network. 
 
 ### MESG_TLV_MXRX element
-The "Mesh TLV RX" element is part of the messages received over the air and contains information used in relaying. It is removed from messages prior to API and is therefore invisible to the user. Most of its fields are not well understood; the field names are based on GTM firmware logs, version 1.1.8.
+The "Mesh TLV RX" element is part of the messages received over the air and contains information used in relaying. It is removed from messages prior to API and is therefore invisible to the user. Most of its fields are not well understood; the field names are based on GTM firmware logs, version 1.1.8 and proposed interpretations are based on ECHO whitepaper.
 
 **IMPORTANT**: Unlike most data structures, the 16-bit fields in the MESG_TLV_MXRX element (also MESG_TLV_MXTX) are **little-endian**. 
 ```
@@ -160,19 +160,19 @@ aabbccddeeeeffffgggghhiijjkkkkllmm
 ```
 | | Name | Definition | Size | Notes |
 | --- | --- | --- |  --- | --- |
-| 1 | TTL | | 8b | |
-| 2 | TTL# | | 8b | |
-| 3 | ackMsg | | 8b | |
+| 1 | TTL | | 8b | Initial TTL |
+| 2 | TTL# | | 8b | TTL downcounter? |
+| 3 | ackMsg | | 8b | ACK message |
 | 4 | rxHop | | 8b | |
-| 5 | msgIdHash | | 16b LE | |
-| 6 | prevSdr | | 16b LE | previous Sender ID? |
-| 7 | currSdr | | 16b LE | current Sender ID? |
-| 8 | prFld | | 8b | |
+| 5 | msgIdHash | | 16b LE | message HashID |
+| 6 | prevSdr | | 16b LE | previous Sender NodeID |
+| 7 | currSdr | | 16b LE | current Sender NodeID |
+| 8 | prFld | | 8b | pruned Flood indicator? |
 | 9 | bdcst | | 8b | |
-| a | isCN | | 8b | |
+| a | isCN | | 8b | is Critical Node? |
 | b | tgtRcv | | 16b LE | |
-| c | isPLI | | 8b | |
-| d | ? | | 8b | |
+| c | isPLI | | 8b | Position Location Information |
+| d | (dChRSSI) | | 8b | Data Channel RSSI? |
 
 ### MESG_TLV_MXTX element
 The "Mesh TLV TX" element is part of the messages sent over the air and contains information used in relaying. It is appended to messages by the GTM firmware after submission via API and is therefore invisible to the user. Most of its fields are not well understood; the field names are based on GTM firmware logs, version 1.1.8.
