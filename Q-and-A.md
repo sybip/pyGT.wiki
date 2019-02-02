@@ -51,3 +51,6 @@ Example:
 [122051-000, NRF, WARN] NRF52 firmware bad, forcing DFU
 ```
 In this case, the NRF52 (Bluetooth chip) firmware is the wrong version and needs to be reinstalled using the NRF toolbox app. 
+
+### USB serial console not working
+Check your firmware version. The [serial console](https://github.com/sybip/pyGT/wiki/GTM-Serial-Console) feature has been removed from Mesh firmware version 1.1.12. Last known working version is 1.1.8. [Read more](https://github.com/sybip/pyGT/wiki/GTM-Serial-Console).
