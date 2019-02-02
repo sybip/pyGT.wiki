@@ -1,3 +1,7 @@
+## IMPORTANT NOTICE 
+The serial console feature described on this page has been quietly removed from Mesh firmware version 1.1.12, for "security reasons". Users planning to use the serial console for network engineering or application development are advised to use firmware **version 1.1.8 only**, which can be obtained from goTenna APK version 5.0.2. For further information, see [this forum thread](https://meshcommunity.gotenna.com/t/usb-console-broken-in-gtm-firmware-1-1-12/4878).
+___
+
 The GTM contains a serial console, which is accessible by connecting the unit's USB port to a computer, and offers a command-line type interface for diagnostic and control. The serial port setting is: **9600 bps, 8n1, no echo**. 
 
 The listing below is based on the USB serial console help page from a GoTenna Mesh device running firmware 1.1.8
