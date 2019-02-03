@@ -5,6 +5,7 @@ Ram Ramanathan, goTenna Chief Scientist and user RamR on the goTenna forums, off
 > (...) it is a protocol sometimes referred to as "flooding" which, in simplest terms, executes the following logic at each node when it receives a message:
 >
 > Source node: Set the max hops (called the Time to Live (TTL)) to 3 and transmit
+>
 > Relay node: If I am the destination, deliver the packet to the app and stop; else, decrement the TTL by 1, and retransmit unless I have already retransmitted this message or the TTL is 0
 > (the "unless already transmitted" part is to prevent unnecessary looping of messages).
 >
