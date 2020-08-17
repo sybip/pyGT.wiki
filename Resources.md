@@ -10,11 +10,14 @@ Studies, research, information and code related to the goTenna devices in genera
 * [pyTenna project](https://github.com/DonnchaC/pyTenna) has similar long-term goals to pyGT, but focuses on slightly different areas, such as firmware and configuration files
 
 ### [Tim K](https://github.com/tkuester)
-* [gr-gotenna](https://github.com/tkuester/gr-gotenna) is a GNU Radio Module for capturing goTenna traffic off the air using an SDR. Originally targeted at the first generation goTenna, it helped our understanding of the goTenna Mesh air protocol, which turned out to be very similar.
+* [gr-gotenna](https://github.com/tkuester/gr-gotenna) is a GNU Radio Module for capturing goTenna traffic off the air using an SDR. Originally targeting the first generation goTenna, it helped our understanding of the goTenna Mesh air protocol, which turned out to be very similar.
 * [Defcon25 slides](https://github.com/tkuester/slide_decks/raw/master/2017_Gotenna_RE.pdf) related to the gr-gotenna project (also youtube pKP74WGa_s0)
 
 ### [Ram Ramanathan](https://sites.google.com/site/ramanathanatbbn/), goTenna Chief Scientist
 * multiple research papers on ad-hoc and mesh networking
+
+### [Alec Murphy](https://gitlab.com/almurphy)
+* [ESP32GTM](https://gitlab.com/almurphy/ESP32GTM) is an MIT licensed Arduino/C++ library for interfacing goTenna Mesh with an [ESP32 microcontroller](https://en.wikipedia.org/wiki/ESP32)
 
 Big Thanks everyone - without your work we wouldn't be here today.
 
