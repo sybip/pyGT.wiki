@@ -8,4 +8,4 @@ All protocol messages are wrapped in a simple STX/ETX type envelope, comprising 
 
 `<STX><CMD><SEQ>[<data>]<CRC><ETX>`
 
-The resulting object is packetized to 20-byte chunks and transmitted over BLE.
+The resulting object is broken into 20-byte chunks and transmitted over BLE.
