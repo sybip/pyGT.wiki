@@ -4,7 +4,7 @@ Messages are the payload of the goTenna Mesh network.
 Let Alice and Bob be two goTenna Mesh users. Alice (sender) sends a message to Bob (destination).
 1. Alice composes a text message in the endpoint application running on smartphone, tablet or computer. 
 1. The application encodes the message in a [standard format](#message-format) (that may include an encryption layer) and calculates and stores a [16-bit message hash ID](https://github.com/sybip/pyGT/wiki/GTH16-hash-algorithm) used to uniquely identify the message.
-1. The application then transmits the message to Alice’s GTM device via Bluetooth or USB/serial API. 
+1. The application then transmits the message to Alice’s GTM device via [Bluetooth](https://github.com/sybip/pyGT/wiki/BLE-protocol) or USB/serial API. 
 1. Alice’s GTM device broadcasts the message on the radio packet network
 1. Other devices within the radio reception range receive the message and may re-broadcast it according to the rules of the [mesh networking protocol](https://github.com/sybip/pyGT/wiki/Mesh-protocol), resulting in a multi-hop relay effect. 
 1. Upon receiving the message, Bob’s GTM device recalculates the [16-bit message hash ID](https://github.com/sybip/pyGT/wiki/GTH16-hash-algorithm) and broadcasts a small [acknowledgement](https://github.com/sybip/pyGT/wiki/Message-Acknowledgement-(ACK)) packet (ACK) referencing that ID
@@ -105,7 +105,7 @@ T L V(DATA)
 See also: [GTA Message Format](https://github.com/sybip/pyGT/wiki/GTA-Message-Format) for more information about the structure of the message content blob in the [goTenna App](https://github.com/sybip/pyGT/wiki/goTenna-App). 
 
 ### MESG_TLV_DEST element
-A 3-byte format address for broadcast messages or 10-byte address for addressed messages:
+A 3-byte format address for broadcast messages or 10-byte address for [addressed messages](https://github.com/sybip/pyGT/wiki/Addresses):
 ```
 1 2
 | |
@@ -117,7 +117,7 @@ ccaaaa
 ccaaaaggggggggggggtt
 ```
 1. Message Class
-1. App ID
+1. [Application ID](https://github.com/sybip/pyGT/wiki/Application-ID)
 1. Destination GID
 1. Destination Tag
 
