@@ -14,3 +14,7 @@
 | 0x10 | OP_SET_APP | Set App ID | int16 | - | [Application ID](https://github.com/sybip/pyGT/wiki/Application-ID) |
 | 0x21 | OP_SET_GEO | Set geopol region | TLV 0x1f | - | |
 | 0x22 | OP_GET_GEO | Get geopol region | - | TLV 0x1f | |
+
+See also:
+* [GTM Bluetooth LE protocol](https://github.com/sybip/pyGT/wiki/BLE-protocol)
+* [Operating frequencies](https://github.com/sybip/pyGT/wiki/GTM-Hardware#operating-frequencies)
