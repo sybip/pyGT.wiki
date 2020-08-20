@@ -80,7 +80,7 @@ The listing below is based on the USB serial console help page from a GoTenna Me
 | ble_state | Print various pieces of state for the BLE task | | |
 | ble_dtm | Handle BLE DTM commands | | |
 | ble_mac | Print the MAC address of the BLE | | |
-| bluetooth | Enable or disable the bluetooth, and store the config | | |
+| bluetooth | Enable or disable the bluetooth, and store the config | | "Not yet implemented" |
 | **toggle_led** | Enable or disable the LED globally and store the config | [0, 1] | |
 | echo | Echo and flash | | |
 | dumpfreqs | Print the current channel configuration | | |
