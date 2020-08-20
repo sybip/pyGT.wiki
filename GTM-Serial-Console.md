@@ -82,10 +82,10 @@ The listing below is based on the USB serial console help page from a GoTenna Me
 | ble_mac | Print the MAC address of the BLE | | |
 | bluetooth | Enable or disable the bluetooth, and store the config | | "Not yet implemented" |
 | **toggle_led** | Enable or disable the LED globally and store the config | [0, 1] | |
-| echo | Echo and flash | | |
-| dumpfreqs | Print the current channel configuration | | |
-| trx_info | Print the current trx configuration | | |
-| trx_prop | Print the current trx properties | | |
+| echo | Echo and flash | - | |
+| **dumpfreqs** | Print the current channel configuration | - | |
+| **trx_info** | Print the current trx configuration | - | includes dumpfreqs |
+| trx_prop | Print the current trx properties | - | |
 | get_bcts | Print the BCTS that will be sent to a BLE client next | | |
 | latched | Manipulate system latched errors | | |
 | getsysinfo | Print system info as sent to the app | - | |
