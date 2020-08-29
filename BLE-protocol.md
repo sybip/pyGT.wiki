@@ -10,5 +10,15 @@ All protocol messages are wrapped in a simple STX/ETX type envelope, comprising 
 
 The resulting object is broken into 20-byte blocks and transmitted over the Bluetooth LE connection.
 
+## BLE service and characteristics
+
+The goTenna Mesh service UUID is `1276aaee-df5e-11e6-bf01-fe55135034f3`, with the following characteristics:
+* `1276b20a-df5e-11e6-bf01-fe55135034f3` - TX (app to GTM), type *write*
+* `1276b20b-df5e-11e6-bf01-fe55135034f3` - RX (GTM to app), type *notify*
+* `12762b18-df5e-11e6-bf01-fe55135034f3` - status (GTM to app), type *notify*
+
+The end-user application sends requests to the TX characteristic and receives responses via the RX characteristic. 
+The status (ST) characteristic is used by the GTM to send unsolicited status updates, such as the Message Waiting Indication (MWI).
+
 See also:
 * [API Commands](https://github.com/sybip/pyGT/wiki/GTM-API-Commands)
