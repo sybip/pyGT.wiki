@@ -168,9 +168,9 @@ aabbccddeeeeffffgggghhiijjkkkkllmm
 | 6 | prevSdr | | 16b LE | previous Sender NodeID |
 | 7 | currSdr | | 16b LE | current Sender NodeID |
 | 8 | prFld | | 8b | pruned Flood indicator? |
-| 9 | bdcst | | 8b | |
+| 9 | bdcst | | 8b | set to **1** in all observed cases |
 | a | isCN | | 8b | is Critical Node? |
-| b | tgtRcv | | 16b LE | |
+| b | tgtRcv | | 16b LE | **0xffff** in all observed cases |
 | c | isPLI | | 8b | Position Location Information |
 | d | (dChRSSI) | | 8b | Data Channel RSSI? |
 
