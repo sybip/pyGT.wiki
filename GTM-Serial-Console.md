@@ -38,10 +38,10 @@ The listing below is based on the USB serial console help page from a GoTenna Me
 | getmsgbinary | Get the first message from the receive FIFO and print it in its binary representation | | |
 | getmsgcount | Print whether there are more messages | | |
 | delmsg | Delete the first message in the Rx FIFO | | |
-| getdiag | Print diag info | | |
-| clrdiag | Reset diag info | | |
+| getdiag | Print diag info | - | |
+| clrdiag | Reset diag info | - | |
 | rstdata | Reset the device to factory settings | | |
-| force-mode | Forcibly change the operation mode of the device | | |
+| force-mode | Forcibly change the operation mode of the device | [normal, limited, relay, receive_only] | |
 | getgid | Print the primary GID and its public key | | |
 | setfreqs | Configure device frequency settings | | |
 | txpower | Configure device output power | | |
