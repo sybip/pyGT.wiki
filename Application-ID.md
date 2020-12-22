@@ -11,7 +11,8 @@ As of August 2020, there is no official public registry of application IDs. Here
 ### Known Application IDs
 | App ID | Application | Notes |
 | --- | --- | --- |
-| 0x3fff | [goTenna app](https://github.com/sybip/pyGT/wiki/goTenna-App) | |
+| **0x3fff** | [goTenna app](https://github.com/sybip/pyGT/wiki/goTenna-App) | |
+| **0x7357** | [test network](https://community.gotennamesh.com/t/testnet-application-id/7501), free public access | |
 | 0xd8ff | [ATAK](https://github.com/deptofdefense/AndroidTacticalAssaultKit-CIV) goTenna-Consumer plugin | |
 | 0x3ad6 | [txTenna](https://github.com/MuleTools/txTenna) binary release | |
 | 0x99ad | [glider.link app](https://glider.link/) | |
