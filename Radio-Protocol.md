@@ -21,17 +21,17 @@ Regions 0, 3, 7, 8, 9 were rejected as `invalid region, defaulted to 1`.
 | whitening | None |
 | preamble polarity | 0xAA (1010...) |
 | sync size | 2 bytes |
-| sync word | 0x2D, 0xD4 |
+| sync word | 0x2D 0xD4 |
 | error correction | Reed-Solomon |
 | RS parameters | nsym=8, fcr=1 |
-| max packet size<sup>1</sup> | 104 bytes |
+| max packet size<sup>1</sup> | 116 bytes |
 
- <sup>1</sup> including error correction but excluding preamble and sync word
+ <sup>1</sup> including error correction, preamble and sync word
 
 # Packet types
 
-| name | type | definition | size(raw) | size(strip) | format | on chan | notes |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| SYNC | 1 | | 16 | 4 | fixed | CTRL | |
-| ACK | 3 | [delivery acknowledgement](https://github.com/sybip/pyGT/wiki/Message-Acknowledgement-(ACK)) | 16 | 4 | fixed | CTRL | |
-| DATA | 2 | | <=104 | <=90 | data | DATA | |
+| name | type | definition | pre+sync | size(raw) | size(strip) | format | on chan | notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| SYNC | 1 | | 95 | 16 | 4 | fixed | CTRL | |
+| ACK | 3 | [delivery acknowledgement](https://github.com/sybip/pyGT/wiki/Message-Acknowledgement-(ACK)) | 95 | 16 | 4 | fixed | CTRL | |
+| DATA | 2 | | 12 | <=104 | <=90 | data | DATA | |
