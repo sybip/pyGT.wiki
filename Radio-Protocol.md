@@ -18,7 +18,7 @@ Regions 0, 3, 7, 8, 9 were rejected as `invalid region, defaulted to 1`.
 | data shaping | BT=0.5 |
 | frequency deviation | 12500 Hz |
 | bitrate | 24000 bps |
-| whitening | None |
+| dc-free method | None |
 | preamble polarity | 0xAA (1010...) |
 | sync size | 2 bytes |
 | sync word | 0x2D 0xD4 |
