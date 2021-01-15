@@ -52,16 +52,16 @@ These are the top level elements that we know about:
 
 | Name (pyGT) | Num | Definition | Format | Size | Use | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| MESG_TLV_DEST | 0x06 | Destination address | Fixed | 10 or 3 | R,T,A | 10-byte addr or 3-byte bcast, first byte is [message class](#message-class) |
-| MESG_TLV_0x04 | 0x04 | Unknown | Fixed | 3 | R,T,A | unknown, reqd in some cases |
-| MESG_TLV_DATA | 0x05 | Main section of message | Hybrid | var | R,T,A | contains [header TLV](#message-header-element), followed by the content blob |
-| MESG_TLV_HOPS | 0x20 | Rx'd msg hops count | Fixed | 2 | R,A | - |
+| MESG_TLV_DEST | 0x06 | Destination address | Fixed | 10 or 3 | R,T,I | 10-byte addr or 3-byte bcast, first byte is [message class](#message-class) |
+| MESG_TLV_0x04 | 0x04 | Unknown | Fixed | 3 | R,T,I | unknown, reqd in some cases |
+| MESG_TLV_DATA | 0x05 | Main section of message | Hybrid | var | R,T,I | contains [header TLV](#message-header-element), followed by the content blob |
+| MESG_TLV_HOPS | 0x20 | Rx'd msg hops count | Fixed | 2 | R,I | - |
 | MESG_TLV_DLR  | 0x21 | Rx Delivery report | Fixed | 3 | R | created by device |
 | MESG_TLV_TTL  | 0x22 | Tx Message TTL | Fixed | 1 | T | set by sender app |
-| MESG_TLV_MXRX | 0x23 | Mesh metadata RX | Fixed | 17 | A | stripped by device |
-| MESG_TLV_MXTX | 0x24 | Mesh metadata TX | Fixed | 21 | A | appended by device |
+| MESG_TLV_MXRX | 0x23 | Mesh metadata RX | Fixed | 17 | I | stripped by device |
+| MESG_TLV_MXTX | 0x24 | Mesh metadata TX | Fixed | 21 | I | appended by device |
 
-(**R** = API Rx via OP_READMSG; **T** = API Tx via OP_SENDMSG; **A** = air protocol)
+(**R** = API Rx via OP_READMSG; **T** = API Tx via OP_SENDMSG; **I** = internal only)
 
 Based on observations with firmware 1.1.8, these minimum requirements are enforced at firmware level (note that in all cases, DATA must contain a valid [header TLV](#message-header-element)):
 * app-to-device: 
@@ -71,7 +71,7 @@ Based on observations with firmware 1.1.8, these minimum requirements are enforc
   * if class = P2P: `DEST + 0x04 + DATA + HOPS`
   * if class = (SHOUT, GROUP, EMERG): `DEST + DATA + HOPS`
   * if ACK: `DLR` only
-* device-to-device (air protocol) is insufficiently understood currently
+* device-to-device ([radio protocol](https://github.com/sybip/pyGT/wiki/Radio-protocol)) uses slightly different data formats which are currently being documented
 
 ### Message header element
 Is always present at the beginning of the top level DATA element, as a TLV field of type 0xfb, length 16 bytes (0x10) and a fixed format. 
@@ -150,7 +150,7 @@ xxyyyy
 A single byte indicating the maximum number of hops allowed on the mesh network. 
 
 ### MESG_TLV_MXRX element
-The "Mesh TLV RX" element is part of the messages received over the air and contains information used in relaying. It is removed from messages prior to API and is therefore invisible to the user. Most of its fields are not well understood; the field names are based on GTM firmware logs, version 1.1.8 and proposed interpretations are based on ECHO whitepaper.
+The "Mesh TLV RX" element is part of the internal message representation and contains information used in relaying. It is removed from messages prior to API and is therefore invisible to the user. Most of its fields are not well understood; the field names are based on GTM firmware logs, version 1.1.8 and proposed interpretations are based on ECHO whitepaper.
 
 **IMPORTANT**: Unlike most data structures, the 16-bit fields in the MESG_TLV_MXRX element (also MESG_TLV_MXTX) are **little-endian**. 
 ```
@@ -175,7 +175,7 @@ aabbccddeeeeffffgggghhiijjkkkkllmm
 | d | (dChRSSI) | | 8b | Data Channel RSSI? |
 
 ### MESG_TLV_MXTX element
-The "Mesh TLV TX" element is part of the messages sent over the air and contains information used in relaying. It is appended to messages by the GTM firmware after submission via API and is therefore invisible to the user. Most of its fields are not well understood; the field names are based on GTM firmware logs, version 1.1.8.
+The "Mesh TLV TX" element is part of the internal message representation and contains information used in relaying. It is appended to messages by the GTM firmware after submission via API and is therefore invisible to the user. Most of its fields are not well understood; the field names are based on GTM firmware logs, version 1.1.8.
 ```
 1 2 3 4 5   6   7   8 9 a b   c d e
 | | | | |   |   |   | | | |   | | |
