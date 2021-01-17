@@ -1,3 +1,5 @@
+For a practical implementation of the concepts discussed below, see the [gtm-lab playground](https://github.com/sybip/gtm-lab), an open-source project to study and implement the goTenna Mesh radio protocols on generic hardware.
+
 # Operating frequencies
 (source: version 1.1.8 [serial console](https://github.com/sybip/pyGT/wiki/GTM-Serial-Console) commands `set_region` and `dumpfreqs`)
 
@@ -48,3 +50,12 @@ stxxxx...xxccrrrrrrrr
  c = crc16(s + t + x) xor 0xabcd
  r = reedsolo(s + t + x + c)
 ```
+
+# Packet formats
+## SYNC packet
+
+## ACK packet
+
+## DATA packet
+
+# Data transmission
