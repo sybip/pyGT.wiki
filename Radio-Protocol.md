@@ -30,8 +30,21 @@ Regions 0, 3, 7, 8, 9 were rejected as `invalid region, defaulted to 1`.
 
 # Packet types
 
-| name | type | definition | pre+sync | size(raw) | size(strip) | format | on chan | notes |
+| name | type | definition | pre+sync | size(encap) | size(strip) | format | on chan | notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | SYNC | 1 | | 95 | 16 | 4 | fixed | CTRL | |
 | ACK | 3 | [delivery acknowledgement](https://github.com/sybip/pyGT/wiki/Message-Acknowledgement-(ACK)) | 95 | 16 | 4 | fixed | CTRL | |
 | DATA | 2 | | 12 | <=104 | <=90 | data | DATA | |
+
+# Packet encapsulation
+
+Packets transmitted over radio are encapsulated in an envelope consisting of a 2-byte header specifying the packet size and type, an obfuscated CRC16 code and an 8-byte Reed-Solomon error correction code - in total, a 12-byte overhead. 
+```
+stxxxx...xxccrrrrrrrr
+
+ t = type
+ x = payload
+ s = size(t + x + c + r) = size(x) + 11
+ c = crc16(s + t + x) xor 0xabcd
+ r = reedsolo(s + t + x + c)
+```
