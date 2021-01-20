@@ -34,9 +34,9 @@ Regions 0, 3, 7, 8, 9 were rejected as `invalid region, defaulted to 1`.
 
 | name | type | definition | pre+sync | size(encap) | size(strip) | format | on chan | notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| SYNC | 1 | | 95 | 16 | 4 | fixed | CTRL | |
+| SYNC | 1 | beginning of a data transmission | 95 | 16 | 4 | fixed | CTRL | |
 | ACK | 3 | [delivery acknowledgement](https://github.com/sybip/pyGT/wiki/Message-Acknowledgement-(ACK)) | 95 | 16 | 4 | fixed | CTRL | |
-| DATA | 2 | | 12 | <=104 | <=90 | data | DATA | |
+| DATA | 2 | a fragment of a data transmission | 12 | <=104 | <=90 | data | DATA | |
 
 # Packet encapsulation
 
@@ -59,3 +59,12 @@ stxxxx...xxccrrrrrrrr
 ## DATA packet
 
 # Data transmission
+
+## Data object format
+The data object is a precursor of the API [Message object](https://github.com/sybip/pyGT/wiki/Messages), and so they share certain similarities. However, a major difference is that the DATA packet does not use TLV encoding at the top level; the elements (DEST, 0x04, DATA) are simply concatenated, starting with the known-length structures and ending with the content blob.
+
+Example:
+```
+API Message: 060a003fff555555555555000403ff0000051efb100100005444444444445c1111110012012e32425b5f29fec88feabcee200201e4
+Radio DATA:      003fff55555555555500    ff0000    fb100100005444444444445c1111110012012e32425b5f29fec88feabcee
+```
