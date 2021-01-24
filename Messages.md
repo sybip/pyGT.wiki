@@ -55,11 +55,11 @@ These are the top level elements that we know about:
 | MESG_TLV_DEST | 0x06 | Destination address | Fixed | 10 or 3 | R,T,I | 10-byte addr or 3-byte bcast, first byte is [message class](#message-class) |
 | MESG_TLV_0x04 | 0x04 | Unknown | Fixed | 3 | R,T,I | unknown, reqd in some cases |
 | MESG_TLV_DATA | 0x05 | Main section of message | Hybrid | var | R,T,I | contains [header TLV](#message-header-element), followed by the content blob |
-| MESG_TLV_HOPS | 0x20 | Rx'd msg hops count | Fixed | 2 | R,I | - |
-| MESG_TLV_DLR  | 0x21 | Rx Delivery report | Fixed | 3 | R | created by device |
-| MESG_TLV_TTL  | 0x22 | Tx Message TTL | Fixed | 1 | T | set by sender app |
-| MESG_TLV_MXRX | 0x23 | Mesh metadata RX | Fixed | 17 | I | stripped by device |
-| MESG_TLV_MXTX | 0x24 | Mesh metadata TX | Fixed | 21 | I | appended by device |
+| MESG_TLV_HOPS | 0x20 | Rx'd msg hops count | Fixed | 2 | R | appended by device (from [SYNC packet](https://github.com/sybip/pyGT/wiki/Radio-protocol)) |
+| MESG_TLV_DLR  | 0x21 | Rx Delivery report | Fixed | 3 | R | created by device (from [ACK packet](https://github.com/sybip/pyGT/wiki/Radio-protocol)) |
+| MESG_TLV_TTL  | 0x22 | Tx Message TTL | Fixed | 1 | T | set by sender app, stripped by device |
+| MESG_TLV_MXRX | 0x23 | Mesh metadata RX | Fixed | 17 | I | internal only |
+| MESG_TLV_MXTX | 0x24 | Mesh metadata TX | Fixed | 21 | I | internal only |
 
 (**R** = API Rx via OP_READMSG; **T** = API Tx via OP_SENDMSG; **I** = internal only)
 
@@ -147,7 +147,7 @@ xxyyyy
 1. 16-bit message Hash ID
 
 ### MESG_TLV_TTL element
-A single byte indicating the maximum number of hops allowed on the mesh network. 
+A single byte set by endpoint app, indicating the maximum number of hops allowed on the mesh network. 
 
 ### MESG_TLV_MXRX element
 The "Mesh TLV RX" element is part of the internal message representation and contains information used in relaying. It is removed from messages prior to API and is therefore invisible to the user. Most of its fields are not well understood; the field names are based on GTM firmware logs, version 1.1.8 and proposed interpretations are based on ECHO whitepaper.
