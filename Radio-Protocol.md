@@ -44,7 +44,7 @@ There are two categories of packets: control packets and data packets:
 
 In brief, the receiving strategy is to scan the control channels in a loop, listening for preambles; when a preamble has been detected, stay on the channel, receive the control packet and then proceed as indicated by the packet type:
 - if ACK, process packet and resume control channel scanning immediately;
-- if SYNC, receive a **data transmission** consisting of one or more DATA fragments (explained below)
+- if SYNC, receive a **data transmission** comprising one or more DATA fragments (explained below)
 
 # Packet encapsulation
 
