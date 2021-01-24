@@ -32,11 +32,19 @@ Regions 0, 3, 7, 8, 9 were rejected as `invalid region, defaulted to 1`.
 
 # Packet types
 
+There are two categories of packets: control packets and data packets:
+- **control packets** have very small payloads, long preambles, and can be transmitted on any control channel, at any time without prior notification; the control packets known so far are SYNC (type 1) and ACK (type 3)
+- **data packets** have small preambles, large payloads and are transmitted on the specific data channel indicated in a previous SYNC packet; the only data packet type known so far is DATA (type 2)
+
 | name | type | definition | pre+sync | size(encap) | size(strip) | format | on chan | notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | SYNC | 1 | beginning of a data transmission | 95 | 16 | 4 | fixed | CTRL | |
 | ACK | 3 | [delivery acknowledgement](https://github.com/sybip/pyGT/wiki/Message-Acknowledgement-(ACK)) | 95 | 16 | 4 | fixed | CTRL | |
 | DATA | 2 | a fragment of a data transmission | 12 | <=104 | <=90 | data | DATA | |
+
+In brief, the receiving strategy is to scan the control channels in a loop, listening for preambles; when a preamble has been detected, stay on the channel, receive the control packet and then proceed as indicated by the packet type:
+- if ACK, process packet and resume control channel scanning immediately;
+- if SYNC, receive a **data transmission** consisting of one or more DATA fragments (explained below)
 
 # Packet encapsulation
 
@@ -61,7 +69,9 @@ stxxxx...xxccrrrrrrrr
 # Data transmission
 
 ## Data object format
-The data object is a precursor of the API [Message object](https://github.com/sybip/pyGT/wiki/Messages), and so they share certain similarities. However, a major difference is that the DATA packet does not use TLV encoding at the top level; the elements (DEST, 0x04, DATA) are simply concatenated, starting with the known-length structures and ending with the content blob.
+The data object is a precursor of the API [Message object](https://github.com/sybip/pyGT/wiki/Messages), and so they share certain similarities. 
+However, a major difference is that the DATA object does not use TLV encoding at the top level; the elements (DEST, 0x04, DATA) are simply concatenated, starting with the known-length structures and ending with the content blob.
+Another significant difference is that radio DATA objects do not contain the HOPS or TTL TLV; instead, this information is included in the SYNC packet.
 
 Example:
 ```
