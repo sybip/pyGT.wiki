@@ -77,7 +77,16 @@ A data transmission comprises a SYNC control packet, followed by the data object
 - the SYNC packet indicates the number of fragments (DATA packets) in the data transmission, the initial data channel, as well as the initial and current TTLs of the object (see Mesh protocol)
 - the DATA packets contain fragments of the data object, up to maximum fragment size (90 bytes by default) each.
 
-Within the radio protocol, the data channel is always referenced by its index in the data channel map, and incremented by 1 *before* each DATA packet transmission, thus achieving a frequency hopping effect. 
+Within the radio protocol, data channels are always referenced by their *index in the regional data channel map* (for example, in the US band, data channel 3 is radio channel 46), and incremented by 1 *before* each DATA packet transmission, thus achieving a frequency hopping effect. 
+
+### Example (using US channel map)
+| | Chan Index | Chan Number |
+|---|---|---|
+| if initial data channel from SYNC packet is: | 5 | |
+| first DATA packet will be sent on data channel | 6 | 11 |
+| second DATA packet on data channel | 7 | 18 |
+| third DATA packet on data channel | 8 | 6 |
+| ... and so on |||
 
 ## Data object format
 The data object is a precursor of the API [Message object](https://github.com/sybip/pyGT/wiki/Messages), as such they share certain similarities. 
