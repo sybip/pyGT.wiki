@@ -1,5 +1,8 @@
 For a practical implementation of the concepts discussed below, see the [gtm-lab playground](https://github.com/sybip/gtm-lab), an open-source project to study and implement the goTenna Mesh radio protocols on generic hardware.
 
+# Overview
+The radio protocol is a connectionless (handshake-less) protocol, based on broadcast datagrams.
+
 # Operating frequencies
 (source: version 1.1.8 [serial console](https://github.com/sybip/pyGT/wiki/GTM-Serial-Console) commands `set_region` and `dumpfreqs`)
 
@@ -16,7 +19,8 @@ Regions 0, 3, 7, 8, 9 were rejected as `invalid region, defaulted to 1`.
 
 | | |
 |--|--|
-| modulation type | GFSK |
+| transmission type | FHSS |
+| modulation type | FSK (2GFSK) |
 | data shaping | BT=0.5 |
 | frequency deviation | 12500 Hz |
 | bitrate | 24000 bps |
@@ -68,10 +72,19 @@ stxxxx...xxccrrrrrrrr
 
 # Data transmission
 
+## Implementation
+A data transmission comprises a SYNC control packet, followed by the data object transmitted as a series of DATA packets. 
+- the SYNC packet indicates the number of fragments (DATA packets) in the data transmission, the initial data channel, as well as the initial and current TTLs of the object (see Mesh protocol)
+- the DATA packets contain fragments of the data object, up to maximum fragment size (90 bytes by default) each.
+
+Within the radio protocol, the data channel is always referenced by its index in the data channel map, and incremented by 1 *before* each DATA packet transmission, thus achieving a frequency hopping effect. 
+
 ## Data object format
-The data object is a precursor of the API [Message object](https://github.com/sybip/pyGT/wiki/Messages), and so they share certain similarities. 
+The data object is a precursor of the API [Message object](https://github.com/sybip/pyGT/wiki/Messages), as such they share certain similarities. 
+
 However, a major difference is that the DATA object does not use TLV encoding at the top level; the elements (DEST, 0x04, DATA) are simply concatenated, starting with the known-length structures and ending with the content blob.
-Another significant difference is that radio DATA objects do not contain the HOPS or TTL TLV; instead, this information is included in the SYNC packet.
+
+Another significant difference is that radio DATA objects do not contain the HOPS or TTL element; instead, this information is included in the SYNC packet.
 
 Example:
 ```
