@@ -114,9 +114,9 @@ Within the radio protocol, data channels are always referenced by their *index i
 ## Data object format
 The data object is a precursor of the API [Message object](https://github.com/sybip/pyGT/wiki/Messages), as such they share certain similarities. 
 
-However, a major difference is that the DATA object does not use TLV encoding at the top level; the elements (DEST, 0x04, DATA) are simply concatenated, starting with the known-length structures and ending with the content blob.
+However, a major difference is that the data object does not use TLV encoding at the top level; the elements (DEST, 0x04, DATA) are simply concatenated, starting with the known-length structures and ending with the content blob.
 
-Another significant difference is that radio DATA objects do not contain a HOPS or TTL element; instead, this information is part of the SYNC packet.
+Another significant difference is that radio data objects do not contain a HOPS or TTL element; instead, this information is part of the SYNC packet.
 
 Example:
 ```
