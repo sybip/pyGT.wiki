@@ -65,10 +65,33 @@ stxxxx...xxccrrrrrrrr
 
 # Packet formats
 ## SYNC packet
+Control packet sent at the beginning of a data transmission. 
+
+| byte | description |
+|---|---|
+| 0 | initial data channel |
+| 1 | number of DATA packets |
+| 2 | initial TTL |
+| 3 | current TTL |
 
 ## ACK packet
+Control packet acknowledging the delivery of a point-to-point data transmission.
+
+| byte | description |
+|---|---|
+| 0-1 | message Hash ID (16-bit) |
+| 2 (bits 5-8) | number of hops |
+| 2 (bits 0-4) | initial TTL |
+| 3 | current TTL |
 
 ## DATA packet
+A fragment of a DATA object sent as part of a data transmission.
+
+| byte | description |
+|---|---|
+| 0 | fragment length |
+| 1 | fragment index (0=first) |
+| 2-end | fragment data bytes |
 
 # Data transmission
 
