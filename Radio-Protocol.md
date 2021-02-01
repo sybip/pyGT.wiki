@@ -97,7 +97,7 @@ A fragment of a DATA object sent as part of a data transmission.
 
 ## Implementation
 A data transmission comprises a SYNC control packet, followed by the data object transmitted as a series of DATA packets. 
-- the SYNC packet indicates the number of fragments (DATA packets) in the data transmission, the initial data channel, as well as the initial and current TTLs of the object (see Mesh protocol)
+- the SYNC packet indicates the number of fragments (DATA packets) in the data transmission, the initial data channel, as well as the initial and current TTLs of the object (see [Mesh protocol](https://github.com/sybip/pyGT/wiki/Mesh-protocol))
 - the DATA packets contain fragments of the data object, up to maximum fragment size (90 bytes by default) each.
 
 Within the radio protocol, data channels are always referenced by their *index in the regional data channel map* (for example, in the US band, data channel 3 is radio channel 46), and incremented by 1 *before* each DATA packet transmission, thus achieving a frequency hopping effect. 
