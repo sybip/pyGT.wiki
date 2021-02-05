@@ -16,8 +16,8 @@
 | 0x22 | OP_GET_GEO | Get geopol region | - | TLV 0x1f | `1F 01 XX`<sup>1</sup> |
 
 ### Notes
-* <sup>1</sup> values: 01 = US/CA, 02 = EU, 04 = AU, 05 = NZ, 06 = ?? (see [Operating frequencies](https://github.com/sybip/pyGT/wiki/GTM-Hardware#operating-frequencies) )
+* <sup>1</sup> values: 01 = US/CA, 02 = EU, 04 = AU, 05 = NZ, 06 = ?? (see [Operating frequencies](https://github.com/sybip/pyGT/wiki/Radio-Protocol#operating-frequencies) )
 
 ### See also:
 * [GTM Bluetooth LE protocol](https://github.com/sybip/pyGT/wiki/BLE-protocol)
-* [Operating frequencies](https://github.com/sybip/pyGT/wiki/GTM-Hardware#operating-frequencies)
+* [Operating frequencies](https://github.com/sybip/pyGT/wiki/Radio-Protocol#operating-frequencies)
