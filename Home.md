@@ -4,12 +4,30 @@ The manufacturer publishes a [simple app for iOS and Android](https://github.com
 
 The [hardware](https://github.com/sybip/pyGT/wiki/GTM-Hardware), firmware, [protocols](https://github.com/sybip/pyGT/wiki/Radio-Protocol), [endpoint app](https://github.com/sybip/pyGT/wiki/goTenna-App) and SDK are all proprietary closed-source and most technical documentation is NDA-walled.
 
-[This project](https://github.com/sybip/pyGT) attempts to [collect](https://github.com/sybip/pyGT/wiki/Resources), organize and develop open-source information, code and resources with the goal of enabling fully transparent open-source development on the goTenna platform without relying on any restricted components. 
+[The pyGT project](https://github.com/sybip/pyGT) attempts to [collect](https://github.com/sybip/pyGT/wiki/Resources), organize and develop open-source information, code and resources with the goal of enabling fully transparent open-source development on the goTenna platform without relying on any restricted, or restrict**able** components. 
+
+## Contents
+
+| Topic | Information | Code | More info |
+|---|---|---|---|
+| **INTERNAL** |
+| Bluetooth interface | [BLE protocol](https://github.com/sybip/pyGT/wiki/BLE-protocol) | [`gtdevice.py`](https://github.com/sybip/pyGT/blob/master/gtdevice.py) | |
+| API commands | [GTM API Commands](https://github.com/sybip/pyGT/wiki/GTM-API-Commands) | [`gtdefs.py`](https://github.com/sybip/pyGT/blob/master/gtdefs.py) | |
+| Radio protocol | [Radio Protocol](https://github.com/sybip/pyGT/wiki/Radio-Protocol) | [gtm-lab project](https://github.com/sybip/gtm-lab) | |
+| Mesh protocol | [Mesh Protocol](https://github.com/sybip/pyGT/wiki/Mesh-protocol) | | |
+| Addressing, GID etc | [Addresses](https://github.com/sybip/pyGT/wiki/Addresses) | | |
+| Data formats | [Messages](https://github.com/sybip/pyGT/wiki/Messages)<br />[Message ACKs](https://github.com/sybip/pyGT/wiki/Message-Acknowledgement-(ACK))<br />[GTH16 Hash Algorithm](https://github.com/sybip/pyGT/wiki/GTH16-hash-algorithm) | | |
+| Hardware | [GTM Hardware](https://github.com/sybip/pyGT/wiki/GTM-Hardware) | - | |
+| Serial console | [GTM Serial Console](https://github.com/sybip/pyGT/wiki/GTM-Serial-Console) | - | |
+| **EXTERNAL** |
+| goTenna App (GTA) | [goTenna App](https://github.com/sybip/pyGT/wiki/goTenna-App) | - | |
+| GTA data formats | [GTA Message Format](https://github.com/sybip/pyGT/wiki/GTA-Message-Format)<br />[GTK256 algorithm](https://github.com/sybip/pyGT/wiki/GTK256-algorithm) | - | |
+
 
 ### NEW open-source firmware project
 The [gtm-lab playground](https://github.com/sybip/gtm-lab) was launched in 2021 to develop an alternative, open-source implementation of the [goTenna Mesh radio protocols](https://github.com/sybip/pyGT/wiki/Radio-Protocol) on generic ESP32 + RFM9x hardware.
 
 ### IMPORTANT NOTICE 
-02/02/2019 The goTenna Mesh [serial console](https://github.com/sybip/pyGT/wiki/GTM-Serial-Console) feature has been quietly removed from Mesh firmware version 1.1.12. Users requiring this feature are advised to use version 1.1.8. [Read more](https://github.com/sybip/pyGT/wiki/GTM-Serial-Console).
+2019-02-02 The goTenna Mesh [serial console](https://github.com/sybip/pyGT/wiki/GTM-Serial-Console) feature has been quietly removed from Mesh firmware version 1.1.12. Users requiring this feature are advised to use version 1.1.8. [Read more](https://github.com/sybip/pyGT/wiki/GTM-Serial-Console).
 ___
 Any suggestions, corrections or contributions, please use the [issues](https://github.com/sybip/pyGT/issues) section, or bitmessage to [sybip](https://github.com/sybip) at BM-2cW2P5qmucxH4jWP2JEyqKA12VhTJibUXL. 
