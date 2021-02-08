@@ -86,7 +86,7 @@ Control packet acknowledging the delivery of a point-to-point data transmission.
 | 3 | current TTL |
 
 ## TIME packet
-Control packet used for synchronizing the time across multiple devices (GTM devices do not have a battery-powered clock). Related: [serial console](https://github.com/sybip/pyGT/wiki/GTM-Serial-Console) command `trx_time`.
+Control packet used for synchronizing the time across all devices in range (GTM devices do not have a battery-powered clock). Related: [serial console](https://github.com/sybip/pyGT/wiki/GTM-Serial-Console) command `trx_time`.
 
 | byte | description |
 |---|---|
