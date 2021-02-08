@@ -37,13 +37,14 @@ Regions 0, 3, 7, 8, 9 were rejected as `invalid region, defaulted to 1`.
 # Packet types
 
 There are two categories of packets: control packets and data packets:
-- **control packets** have very small payloads, long preambles, and can be transmitted on any control channel, at any time without prior notification; the control packets known so far are SYNC (type 1) and ACK (type 3)
-- **data packets** have small preambles, large payloads and are transmitted on the specific data channel indicated in a previous SYNC packet; the only data packet type known so far is DATA (type 2)
+- **control packets** have very small payloads, long preambles, and can be transmitted on any control channel, at any time without prior notification; the control packets known so far are TIME (type 0), SYNC (type 1) and ACK (type 3)
+- **data packets** have small preambles, large payloads and are transmitted on the specific data channel indicated in a previous SYNC packet; the only known data packet type is DATA (type 2)
 
 | name | type | definition | pre+sync | size(encap) | size(strip) | format | on chan | notes |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | SYNC | 1 | beginning of a data transmission | 95 | 16 | 4 | fixed | CTRL | |
 | ACK | 3 | [delivery acknowledgement](https://github.com/sybip/pyGT/wiki/Message-Acknowledgement-(ACK)) | 95 | 16 | 4 | fixed | CTRL | |
+| TIME | 0 | time synchronization packet | 95 | 16 | 4 | fixed | CTRL | |
 | DATA | 2 | a fragment of a data transmission | 12 | <=104 | <=90 | data | DATA | |
 
 In brief, the receiving strategy is to scan the control channels in a loop, listening for preambles; when a preamble has been detected, stay on the channel, receive the control packet and then proceed as indicated by the packet type:
@@ -83,6 +84,13 @@ Control packet acknowledging the delivery of a point-to-point data transmission.
 | 2 (bits 5-8) | number of hops |
 | 2 (bits 0-4) | initial TTL |
 | 3 | current TTL |
+
+## TIME packet
+Control packet used for synchronizing the time across multiple devices (GTM devices do not have a battery-powered clock). Related: [serial console](https://github.com/sybip/pyGT/wiki/GTM-Serial-Console) command `trx_time`.
+
+| byte | description |
+|---|---|
+| 0-3 | UNIX timestamp (32-bit) |
 
 ## DATA packet
 A fragment of a DATA object sent as part of a data transmission.
