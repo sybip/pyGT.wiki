@@ -26,14 +26,14 @@ The listing below is based on the USB serial console help page from a GoTenna Me
 | del gid | Delete a specific GID | | |
 | **disp-gid** | Print all currently configured GIDs | | |
 | count 0 | Reset the counter responsible for e.g. timestamps | | |
-| bat | Print the current battery level in ADC units | | |
+| bat | Print the current battery level in ADC units | - | |
 | flash | Check ext flash OK | | |
 | clrflash | Erase the external flash | | |
 | clrmsg | Delete all currently stored messages | | |
 | print_filter | Filter selected print messagelevels | | |
 | set_serial | Set the BLE serial ID | | |
 | get_serial | Get the BLE serial ID | | |
-| dev_info | Get the device info | | |
+| dev_info | Get the device info | - | |
 | getmsg | Get the first message from the receive FIFO and print it with textified fields | | |
 | getmsgbinary | Get the first message from the receive FIFO and print it in its binary representation | | |
 | getmsgcount | Print whether there are more messages | | |
@@ -46,7 +46,7 @@ The listing below is based on the USB serial console help page from a GoTenna Me
 | setfreqs | Configure device frequency settings | | |
 | txpower | Configure device output power | | |
 | relay_hist | Configure whether the relay should keep history | | |
-| relay_led | Configure relay LED behavior | | |
+| relay_led | Configure relay LED behavior | [0, 1] | |
 | **relay_print** | Control whether relayed messages should be printed | | |
 | relay_method | Set the Relay/Trx protocol method: 1 or 2 | | |
 | relay_info | Print the configurable relay settings | | |
@@ -55,7 +55,7 @@ The listing below is based on the USB serial console help page from a GoTenna Me
 | trx_turbo | Set TRX turbo mode: trx_turbo <shout_value> | | |
 | trx_corrupt | Set TRX corruption mode: trx_corrupt <packet_type> <enable> <number_byte> | | |
 | trx_intf | Force the TRX state machine into V4_INTF_TX | | |
-| trx_time | Force a timesync across the network | | |
+| trx_time | Force a timesync across the network | - | |
 | trx_rate | \<bandwidthID\>\<bitrateID\>[\<saveRFconfig\>]: Change the bit rate | | |
 | trx_prop_set | \<group\>\<number\>\<value\>: write a set property cmd with group, number, value all in hex | | |
 | relay_mode | \<meshing\> \<transmit\> [\<saveConfig\>]: Change the relay_mode | | |
