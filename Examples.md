@@ -6,7 +6,7 @@ Some informative commentary will be included in blockquote, for example:
 > Help, I'm trapped in a GitHub comment factory!
 
 ### Start here
-Take an encoded message object in network format:
+Take an encoded message object in API format:
 `060a003fff555555555555000403ff0000051efb100100005444444444445c1111110012012e32425b5f29fec88feabcee200201e4`
 
 Start reading the TLV [elements](https://github.com/sybip/pyGT/wiki/Messages#message-elements) from the beginning of the string.
