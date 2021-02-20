@@ -27,11 +27,6 @@ Inline with network terminology, we refer to these devices as _nodes_.
 
 In a radio mesh network, a hop is defined as the step of broadcasting a protocol packet over radio by a network node to **all other network nodes in range**. This is similar, though not identical to the concept of hops in Internet routing, where the protocol frames are passed to a single **next node** in a deterministic path, and reflects the **radiated** rather than directed nature of radio communications. 
 
-Example: 
-- two personal walkie-talkies communicating directly with each other: 1 hop;
-- two professional 2-way radios communicating through a fixed repeater: 2 hops.
-
-
 ### TTL
 
 To conserve network resources and optimize performance, there is a limit on the number of hops that a protocol packet is allowed to be relayed. Each packet has a downcounter field, which is decremented every time the packet passes through a network node. When the value reaches zero, the packet is no longer re-transmitted. 
