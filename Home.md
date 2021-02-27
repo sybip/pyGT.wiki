@@ -13,7 +13,7 @@ The [hardware](https://github.com/sybip/pyGT/wiki/GTM-Hardware), firmware, [prot
 | **INTERNAL** |
 | Bluetooth interface | [BLE protocol](https://github.com/sybip/pyGT/wiki/BLE-protocol) | [`gtdevice.py`](https://github.com/sybip/pyGT/blob/master/gtdevice.py) | |
 | API commands | [GTM API Commands](https://github.com/sybip/pyGT/wiki/GTM-API-Commands) | [`gtdefs.py`](https://github.com/sybip/pyGT/blob/master/gtdefs.py) | |
-| Radio protocol | [Radio Protocol](https://github.com/sybip/pyGT/wiki/Radio-Protocol) | [gtm-lab project](https://github.com/sybip/gtm-lab) | |
+| Radio protocol | [Radio Protocol](https://github.com/sybip/pyGT/wiki/Radio-Protocol) | [`gtairobj.py`](https://github.com/sybip/pyGT/blob/master/gtairobj.py)<br />[gtm-lab project](https://github.com/sybip/gtm-lab) | |
 | Mesh protocol | [Mesh Protocol](https://github.com/sybip/pyGT/wiki/Mesh-protocol) | [gtm-lab project](https://github.com/sybip/gtm-lab) | |
 | Addressing, GID etc | [Addresses](https://github.com/sybip/pyGT/wiki/Addresses) | | |
 | Data formats | [Messages](https://github.com/sybip/pyGT/wiki/Messages)<br />[Message ACKs](https://github.com/sybip/pyGT/wiki/Message-Acknowledgement-(ACK))<br />[GTH16 Hash Algorithm](https://github.com/sybip/pyGT/wiki/GTH16-hash-algorithm) | [`gtapiobj.py`](https://github.com/sybip/pyGT/blob/master/gtapiobj.py)<br />[`pygth16.py`](https://github.com/sybip/pyGT/blob/master/pygth16.py) | |
