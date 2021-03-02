@@ -21,7 +21,7 @@ The [hardware](https://github.com/sybip/pyGT/wiki/GTM-Hardware), firmware, [prot
 | Serial console | [GTM Serial Console](https://github.com/sybip/pyGT/wiki/GTM-Serial-Console) | - | |
 | **EXTERNAL** |
 | goTenna App (GTA) | [goTenna App](https://github.com/sybip/pyGT/wiki/goTenna-App) | - | |
-| GTA data formats | [GTA Message Format](https://github.com/sybip/pyGT/wiki/GTA-Message-Format)<br />[GTK256 algorithm](https://github.com/sybip/pyGT/wiki/GTK256-algorithm) | - | |
+| GTA data formats | [GTA Message Format](https://github.com/sybip/pyGT/wiki/GTA-Message-Format)<br />[GTK256 algorithm](https://github.com/sybip/pyGT/wiki/GTK256-algorithm) | [`compatGTA.py`](https://github.com/sybip/pyGT/blob/master/compatGTA.py) | |
 
 
 ### NEW open-source firmware project
