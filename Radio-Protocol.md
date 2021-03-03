@@ -133,4 +133,4 @@ Radio DATA:      003fff55555555555500    ff0000    fb100100005444444444445c11111
 ```
 
 See also:
-- [Metalogger Sample Code](https://gist.github.com/sybip/4b754010cf5a667c161f3ae3d8d106ef) - goTenna traffic logging using a [gtm-lab receiver](https://github.com/sybip/gtm-lab)
+- [Metalogger Sample Code](https://gist.github.com/sybip/4b754010cf5a667c161f3ae3d8d106ef) - goTenna traffic logging using a [gtm-lab receiver](https://github.com/sybip/gtm-lab) and 60 lines of code
