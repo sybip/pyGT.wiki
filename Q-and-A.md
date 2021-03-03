@@ -13,12 +13,15 @@ Each TLV-encoded element is limited to 255 bytes due to TLV encoding limitation.
 
 The maximum size of the DATA element is **255 bytes**. Out of these, 18 (16 + 2) bytes are used by the mandatory HEAD element and its TLV header. This limits the content blob to **237 bytes**. 
 
-However, if the message is addressed to the [goTenna app](https://github.com/sybip/pyGT/wiki/GTA-Message-Format), some additional overheads occur: 
-* content CRC: 2 bytes
+In the goTenna ecosystem, including the SDK and the goTenna app, the last two bytes of the content blob are reserved for the 16-bit content CRC. This further limits the payload space to **235 bytes**, which is consistent with the goTenna SDK literature:
+
+> 235 byte maximum payload size for all transmission types
+
+Lastly, if the message is addressed to the [goTenna app](https://github.com/sybip/pyGT/wiki/GTA-Message-Format), some additional overheads occur: 
 * [content-type TLV](https://github.com/sybip/pyGT/wiki/GTA-Message-Format#msgb_tlv_type-element): 3 bytes (min)
 * [body text TLV](https://github.com/sybip/pyGT/wiki/GTA-Message-Format#msgb_tlv_text) header: 2 bytes
 
-Total **overhead: 7 bytes**, further limiting the size of the message body text to **230 bytes**, or characters. This has been tested and confirmed with GTA version 5.0.2, firmware 1.1.8.
+Total **overhead: 5 bytes**, further limiting the size of the message body text to **230 bytes**, or characters. This has been tested and confirmed with GTA version 5.0.2, firmware 1.1.8.
 
 ### (cont) Right, so is the maximum text payload of a goTenna message 237 characters? 
 At a minimum, yes, however keep in mind that these are **8-bit** bytes while the ASCII printable subset uses only **7 bits**. Using a 7-to-8 bit packing algorithm (like in GSM SMS), the text capacity can be easily increased to **270 characters** per message for messages using ASCII only. Alternatively, by using a small string compression method like the [Antirez SMAZ](https://github.com/antirez/smaz) or the [Serval SMAC](https://github.com/servalproject/smac), an effective text capacity of up to **320 characters** per message is possible (which is, incidentally, double the official capacity of the app)
