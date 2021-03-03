@@ -131,3 +131,6 @@ Example:
 API Message: 060a003fff555555555555000403ff0000051efb100100005444444444445c1111110012012e32425b5f29fec88feabcee200201e4
 Radio DATA:      003fff55555555555500    ff0000    fb100100005444444444445c1111110012012e32425b5f29fec88feabcee
 ```
+
+See also:
+- [Metalogger Sample Code](https://gist.github.com/sybip/4b754010cf5a667c161f3ae3d8d106ef) - goTenna traffic logging using a [gtm-lab receiver](https://github.com/sybip/gtm-lab)
