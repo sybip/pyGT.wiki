@@ -54,7 +54,7 @@ These are the top level elements that we know about:
 | --- | --- | --- | --- | --- | --- | --- |
 | MESG_TLV_DEST | 0x06 | Destination address | Fixed | 10 or 3 | R,T,I | 10-byte addr or 3-byte bcast, first byte is [message class](#message-class) |
 | MESG_TLV_0x04 | 0x04 | Unknown | Fixed | 3 | R,T,I | unknown, reqd in some cases |
-| MESG_TLV_DATA | 0x05 | Main section of message | Hybrid | var | R,T,I | contains [header TLV](#message-header-element), followed by the content blob |
+| MESG_TLV_DATA | 0x05 | Main section of message | Hybrid | max.255 | R,T,I | contains [header TLV](#message-header-element), followed by the content blob |
 | MESG_TLV_HOPS | 0x20 | Rx'd msg hops count | Fixed | 2 | R | appended by device (from [SYNC packet](https://github.com/sybip/pyGT/wiki/Radio-protocol)) |
 | MESG_TLV_DLR  | 0x21 | Rx Delivery report | Fixed | 3 | R | created by device (from [ACK packet](https://github.com/sybip/pyGT/wiki/Radio-protocol)) |
 | MESG_TLV_TTL  | 0x22 | Tx Message TTL | Fixed | 1 | T | set by sender app, stripped by device |
