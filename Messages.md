@@ -82,7 +82,7 @@ The [GTH16 hash](https://github.com/sybip/pyGT/wiki/GTH16-hash-algorithm) of thi
 | |               |       |   |
 cc0000ggggggggggggttttttttxxxxyy
 ```
-1. Encryption indicator: 0 = cleartext, 1 = content blob is encrypted
+1. Encryption indicator: 1 = content blob is encrypted using goTenna's [proprietary algorithm](https://github.com/sybip/pyGT/wiki/GTK256-algorithm); 0 = *all other cases*, including all non-goTenna encryption (AES etc)
 1. Sender GID, rendered as a 64-bit int (top 16 bits always zero)
 1. UNIX (Epoch) timestamp, a 32-bit int
 1. SeqNo0 - a 16-bit number with no role in message routing (in the goTenna app, it has a role in message encryption, otherwise it's safe to leave zero)
@@ -102,7 +102,12 @@ T L V(DATA)
     | | |<----------------------------->|<------->|
     T L V(HEAD)                         Content
 ```
-See also: [GTA Message Format](https://github.com/sybip/pyGT/wiki/GTA-Message-Format) for more information about the structure of the message content blob in the [goTenna App](https://github.com/sybip/pyGT/wiki/goTenna-App). 
+#### Note about content blob formatting
+As shown above, the message content blob, or payload, has no network-enforced format requirements. 
+However, due to the limited diversity of third-party development in the goTenna space, some payload format patterns have naturally emerged:
+- **RAW** - all 237 bytes can be used for payload
+- **SDK** - max. 235 bytes of (unstructured) payload, followed by a CRC16 integrity code (used by most apps built on the goTenna proprietary SDK)
+- **GTA** - [structured (TLV) format](https://github.com/sybip/pyGT/wiki/GTA-Message-Format) up to max, 235 bytes, followed by a CRC16 (used by the [goTenna App](https://github.com/sybip/pyGT/wiki/goTenna-App), and also some SDK-based apps); due to the mandatory fields and TLV overhead, the max. effective payload is 230 bytes (slightly less in most cases, due to some optional elements being included by default)
 
 ### MESG_TLV_DEST element
 A 3-byte format address for broadcast messages or 10-byte address for [addressed messages](https://github.com/sybip/pyGT/wiki/Addresses):
