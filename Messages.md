@@ -195,3 +195,4 @@ aabbccddeeeeffffgggghhiijjkkkkllmmxxxxxxxx
 ## Advanced examples
 * [Dissection of a real goTenna message](https://github.com/sybip/pyGT/wiki/Examples#dissection-of-a-real-gotenna-message)
 * [Instant Gratification Sample Code](https://gist.github.com/sybip/e64c97f3ee46ee3c534fd4aeeacced08) - send a goTenna message in 30 seconds, 110 lines of code
+* [Instant Gratification Sample Code](https://gist.github.com/sybip/81355ecb359eef441aa69eb231863e9e), **2021 edition** - *same same but* in just **60 lines of code**
