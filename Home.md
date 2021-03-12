@@ -22,7 +22,7 @@ The [hardware](https://github.com/sybip/pyGT/wiki/GTM-Hardware), firmware, [prot
 | **EXTERNAL** |
 | goTenna App (GTA) | [goTenna App](https://github.com/sybip/pyGT/wiki/goTenna-App) | - | |
 | GTA data formats | [GTA Message Format](https://github.com/sybip/pyGT/wiki/GTA-Message-Format)<br />[GTK256 algorithm](https://github.com/sybip/pyGT/wiki/GTK256-algorithm) | [`compatGTA.py`](https://github.com/sybip/pyGT/blob/master/compatGTA.py) | |
-| TAK plugin | [ATAK integration](https://github.com/sybip/pyGT/wiki/ATAK-integration) | - | |
+| ATAK plugin | [ATAK integration](https://github.com/sybip/pyGT/wiki/ATAK-integration) | [`compatTAK.py`](https://github.com/sybip/pyGT/blob/master/compatTAK.py) | |
 
 ### NEW open-source firmware project
 The [gtm-lab playground](https://github.com/sybip/gtm-lab) was launched in 2021 to develop an alternative, open-source implementation of the [goTenna Mesh radio protocols](https://github.com/sybip/pyGT/wiki/Radio-Protocol) on generic ESP32 + RFM9x hardware.
