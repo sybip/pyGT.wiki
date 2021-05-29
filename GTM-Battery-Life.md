@@ -20,3 +20,4 @@ A realistic power budget is important for operators of unattended relays, who re
 | Battery | Chem | mAh | Size(mm) | Obj/min(Rx/Tx) | Run(h) | Notes |
 |---|---|---|---|---|---|---|
 | AEC642147 | LiPo | 589 | 6.4 x 20.8 x 46.5 | 60 / 6 | 14.5 | original built-in battery |
+| 2 x 18650 (nn) | LiIon | 5200 | 2 x (18 x 18 x 65) | 60 / 6 | 158.5 <br />(>6.5 days) | generic 2600mAh 18650 batteries |
