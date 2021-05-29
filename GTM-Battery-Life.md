@@ -17,6 +17,6 @@ A realistic power budget is important for operators of unattended relays, who re
 
 ## Test results
 
-| Battery | Chemistry | Capacity | Objects/min (Rx/Tx) | Runtime | Notes |
-|---|---|---|---|---|---|
-| | | | | | |
+| Battery | Chem | mAh | Size(mm) | Obj/min(Rx/Tx) | Run(h) | Notes |
+|---|---|---|---|---|---|---|
+| AEC642147 | LiPo | 589 | 6.4 x 20.8 x 46.5 | 60 / 6 | 14.5 | original built-in battery |
