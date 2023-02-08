@@ -11,7 +11,7 @@ The [hardware](https://github.com/sybip/pyGT/wiki/GTM-Hardware), firmware, [prot
 | Topic | Information | Code | More info |
 |---|---|---|---|
 | **INTERNAL** |
-| Bluetooth interface | [BLE protocol](https://github.com/sybip/pyGT/wiki/BLE-protocol) | [`gtdevice.py`](https://github.com/sybip/pyGT/blob/master/gtdevice.py) | |
+| Bluetooth interface | [BLE protocol](https://github.com/sybip/pyGT/wiki/BLE-protocol) | [`gtdevice.py`](https://github.com/sybip/pyGT/blob/master/gtdevice.py)<br />[gtm-lab gtmBLE](https://github.com/sybip/gtm-lab) | |
 | API commands | [GTM API Commands](https://github.com/sybip/pyGT/wiki/GTM-API-Commands) | [`gtdefs.py`](https://github.com/sybip/pyGT/blob/master/gtdefs.py) | |
 | Radio protocol | [Radio Protocol](https://github.com/sybip/pyGT/wiki/Radio-Protocol) | [`gtairobj.py`](https://github.com/sybip/pyGT/blob/master/gtairobj.py)<br />[gtm-lab project](https://github.com/sybip/gtm-lab) | |
 | Mesh protocol | [Mesh Protocol](https://github.com/sybip/pyGT/wiki/Mesh-protocol) | [gtm-lab project](https://github.com/sybip/gtm-lab) | |
