@@ -32,8 +32,9 @@ Regions 0, 3, 7, 8, 9 were rejected as `invalid region, defaulted to 1`.
 | RS parameters | nsym=8, fcr=1 |
 | max packet size<sup>1</sup> | 116 bytes |
 
- <sup>1</sup> including error correction, preamble and sync word
- <sup>2</sup> was erroneously specified as 0xAA in earlier versions
+<sup>1</sup> including error correction, preamble and sync word
+
+<sup>2</sup> was incorrectly specified as 0xAA in earlier versions of this document
 
 # Packet types
 
