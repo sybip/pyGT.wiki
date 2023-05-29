@@ -25,7 +25,7 @@ Regions 0, 3, 7, 8, 9 were rejected as `invalid region, defaulted to 1`.
 | frequency deviation | 12500 Hz |
 | bitrate | 24000 bps |
 | dc-free method | None |
-| preamble polarity | 0x55 |
+| preamble polarity | 0xAA |
 | sync size | 2 bytes |
 | sync word | 0x2D 0xD4 |
 | error correction | Reed-Solomon |
@@ -33,8 +33,6 @@ Regions 0, 3, 7, 8, 9 were rejected as `invalid region, defaulted to 1`.
 | max packet size<sup>1</sup> | 116 bytes |
 
 <sup>1</sup> including error correction, preamble and sync word
-
-<sup>2</sup> was incorrectly specified as 0xAA in earlier versions of this document
 
 # Packet types
 
